@@ -39,10 +39,11 @@ const staffMenuItems = [
   { icon: Users, label: "My Students", href: "/dashboard/students" },
   { icon: GraduationCap, label: "My Subjects", href: "/dashboard/subjects" },
   { icon: ClipboardList, label: "Manage Marks", href: "/dashboard/marks" },
+  { icon: FileText, label: "Assignments", href: "/dashboard/assignments" },
   { icon: BarChart3, label: "Performance", href: "/dashboard/performance" },
-  { icon: Calendar, label: "Attendance", href: "/dashboard/attendance" },
-  { icon: FileText, label: "Reports", href: "/dashboard/reports" },
+  { icon: Calendar, label: "Take Attendance", href: "/dashboard/attendance/take" },
   { icon: Bell, label: "Alerts", href: "/dashboard/alerts" },
+  { icon: Settings, label: "Settings", href: "/dashboard/settings" },
 ];
 
 export function Sidebar() {

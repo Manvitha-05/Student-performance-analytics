@@ -13,328 +13,53 @@ const prisma = new PrismaClient();
 
 // B.Tech Student Names
 const firstNames = [
-  "Aarav",
-  "Vivaan",
-  "Aditya",
-  "Vihaan",
-  "Arjun",
-  "Sai",
-  "Reyansh",
-  "Ayaan",
-  "Krishna",
-  "Ishaan",
-  "Ananya",
-  "Diya",
-  "Myra",
-  "Sara",
-  "Aadhya",
-  "Kiara",
-  "Anika",
-  "Pari",
-  "Navya",
-  "Avni",
-  "Rahul",
-  "Priya",
-  "Amit",
-  "Sneha",
-  "Raj",
-  "Pooja",
-  "Vikram",
-  "Neha",
-  "Suresh",
-  "Kavya",
-  "Karthik",
-  "Lakshmi",
-  "Venkat",
-  "Divya",
-  "Harish",
-  "Swathi",
-  "Pranav",
-  "Meghana",
-  "Rohit",
-  "Anjali",
-  "Siddharth",
-  "Nandini",
-  "Varun",
-  "Shreya",
-  "Akash",
-  "Tanvi",
-  "Nikhil",
-  "Roshni",
-  "Deepak",
-  "Pallavi",
+  "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan", "Krishna", "Ishaan",
+  "Ananya", "Diya", "Myra", "Sara", "Aadhya", "Kiara", "Anika", "Pari", "Navya", "Avni",
+  "Rahul", "Priya", "Amit", "Sneha", "Raj", "Pooja", "Vikram", "Neha", "Suresh", "Kavya",
 ];
 
 const lastNames = [
-  "Sharma",
-  "Verma",
-  "Gupta",
-  "Singh",
-  "Kumar",
-  "Patel",
-  "Reddy",
-  "Nair",
-  "Iyer",
-  "Menon",
-  "Joshi",
-  "Rao",
-  "Desai",
-  "Shah",
-  "Mehta",
-  "Chopra",
-  "Malhotra",
-  "Kapoor",
-  "Bhat",
-  "Kulkarni",
-  "Agarwal",
-  "Bansal",
-  "Choudhary",
-  "Das",
-  "Ghosh",
-  "Hegde",
-  "Jain",
-  "Khanna",
-  "Mishra",
-  "Naidu",
+  "Sharma", "Verma", "Gupta", "Singh", "Kumar", "Patel", "Reddy", "Nair", "Iyer", "Menon",
+  "Joshi", "Rao", "Desai", "Shah", "Mehta", "Chopra", "Malhotra", "Kapoor", "Bhat", "Kulkarni",
 ];
 
-// B.Tech Branches
-const branches = [
-  { name: "Computer Science & Engineering", code: "CSE" },
-  { name: "Electronics & Communication", code: "ECE" },
-  { name: "Mechanical Engineering", code: "ME" },
-  { name: "Civil Engineering", code: "CE" },
-  { name: "Electrical & Electronics", code: "EEE" },
-  { name: "Information Technology", code: "IT" },
-];
+const addresses = ["MG Road, Bangalore", "Jubilee Hills, Hyderabad", "Koramangala, Bangalore", "HITEC City, Hyderabad", "Whitefield, Bangalore"];
 
-// Subjects by Branch and Semester
-const subjectsByBranch: Record<
-  string,
-  Array<{ name: string; code: string; credits: number; semester: number }>
-> = {
+// Subjects by Branch
+const subjectsByBranch: Record<string, Array<{ name: string; code: string; credits: number }>> = {
   CSE: [
-    // Semester 1-2 (Common)
-    {
-      name: "Engineering Mathematics I",
-      code: "MA101",
-      credits: 4,
-      semester: 1,
-    },
-    { name: "Engineering Physics", code: "PH101", credits: 4, semester: 1 },
-    { name: "Programming in C", code: "CS101", credits: 4, semester: 1 },
-    {
-      name: "Engineering Mathematics II",
-      code: "MA102",
-      credits: 4,
-      semester: 2,
-    },
-    { name: "Engineering Chemistry", code: "CH101", credits: 4, semester: 2 },
-    { name: "Data Structures", code: "CS201", credits: 4, semester: 2 },
-    // Semester 3-4
-    {
-      name: "Object Oriented Programming",
-      code: "CS301",
-      credits: 4,
-      semester: 3,
-    },
-    {
-      name: "Database Management Systems",
-      code: "CS302",
-      credits: 4,
-      semester: 3,
-    },
-    { name: "Computer Organization", code: "CS303", credits: 4, semester: 3 },
-    { name: "Operating Systems", code: "CS401", credits: 4, semester: 4 },
-    {
-      name: "Design & Analysis of Algorithms",
-      code: "CS402",
-      credits: 4,
-      semester: 4,
-    },
-    { name: "Computer Networks", code: "CS403", credits: 4, semester: 4 },
-    // Semester 5-6
-    { name: "Software Engineering", code: "CS501", credits: 4, semester: 5 },
-    { name: "Machine Learning", code: "CS502", credits: 4, semester: 5 },
-    { name: "Web Technologies", code: "CS503", credits: 4, semester: 5 },
-    { name: "Artificial Intelligence", code: "CS601", credits: 4, semester: 6 },
-    { name: "Cloud Computing", code: "CS602", credits: 4, semester: 6 },
-    { name: "Cyber Security", code: "CS603", credits: 4, semester: 6 },
-    // Semester 7-8
-    { name: "Deep Learning", code: "CS701", credits: 4, semester: 7 },
-    { name: "Big Data Analytics", code: "CS702", credits: 4, semester: 7 },
-    { name: "DevOps", code: "CS703", credits: 3, semester: 7 },
-    { name: "Project Work", code: "CS801", credits: 10, semester: 8 },
+    { name: "Engineering Mathematics", code: "MA101", credits: 4 },
+    { name: "Programming in C", code: "CS101", credits: 4 },
+    { name: "Data Structures", code: "CS201", credits: 4 },
+    { name: "Database Systems", code: "CS302", credits: 4 },
+    { name: "Operating Systems", code: "CS401", credits: 4 },
+    { name: "Computer Networks", code: "CS403", credits: 4 },
   ],
   ECE: [
-    {
-      name: "Engineering Mathematics I",
-      code: "MA101",
-      credits: 4,
-      semester: 1,
-    },
-    { name: "Engineering Physics", code: "PH101", credits: 4, semester: 1 },
-    { name: "Basic Electronics", code: "EC101", credits: 4, semester: 1 },
-    {
-      name: "Engineering Mathematics II",
-      code: "MA102",
-      credits: 4,
-      semester: 2,
-    },
-    { name: "Circuit Theory", code: "EC201", credits: 4, semester: 2 },
-    { name: "Digital Electronics", code: "EC202", credits: 4, semester: 2 },
-    { name: "Signals & Systems", code: "EC301", credits: 4, semester: 3 },
-    { name: "Electronic Devices", code: "EC302", credits: 4, semester: 3 },
-    { name: "Analog Circuits", code: "EC303", credits: 4, semester: 3 },
-    { name: "Communication Systems", code: "EC401", credits: 4, semester: 4 },
-    { name: "Microprocessors", code: "EC402", credits: 4, semester: 4 },
-    { name: "Control Systems", code: "EC403", credits: 4, semester: 4 },
-    { name: "VLSI Design", code: "EC501", credits: 4, semester: 5 },
-    { name: "Embedded Systems", code: "EC502", credits: 4, semester: 5 },
-    {
-      name: "Digital Signal Processing",
-      code: "EC503",
-      credits: 4,
-      semester: 5,
-    },
-    { name: "Wireless Communication", code: "EC601", credits: 4, semester: 6 },
-    {
-      name: "Antenna & Wave Propagation",
-      code: "EC602",
-      credits: 4,
-      semester: 6,
-    },
-    { name: "IoT Systems", code: "EC603", credits: 4, semester: 6 },
+    { name: "Engineering Mathematics", code: "MA101", credits: 4 },
+    { name: "Basic Electronics", code: "EC101", credits: 4 },
+    { name: "Digital Electronics", code: "EC202", credits: 4 },
+    { name: "Signals & Systems", code: "EC301", credits: 4 },
+    { name: "Communication Systems", code: "EC401", credits: 4 },
+    { name: "VLSI Design", code: "EC501", credits: 4 },
   ],
   ME: [
-    {
-      name: "Engineering Mathematics I",
-      code: "MA101",
-      credits: 4,
-      semester: 1,
-    },
-    { name: "Engineering Physics", code: "PH101", credits: 4, semester: 1 },
-    { name: "Engineering Mechanics", code: "ME101", credits: 4, semester: 1 },
-    {
-      name: "Engineering Mathematics II",
-      code: "MA102",
-      credits: 4,
-      semester: 2,
-    },
-    { name: "Thermodynamics", code: "ME201", credits: 4, semester: 2 },
-    { name: "Material Science", code: "ME202", credits: 4, semester: 2 },
-    { name: "Strength of Materials", code: "ME301", credits: 4, semester: 3 },
-    { name: "Fluid Mechanics", code: "ME302", credits: 4, semester: 3 },
-    { name: "Manufacturing Processes", code: "ME303", credits: 4, semester: 3 },
-    { name: "Heat Transfer", code: "ME401", credits: 4, semester: 4 },
-    { name: "Machine Design", code: "ME402", credits: 4, semester: 4 },
-    { name: "Theory of Machines", code: "ME403", credits: 4, semester: 4 },
-    { name: "CAD/CAM", code: "ME501", credits: 4, semester: 5 },
-    { name: "Automobile Engineering", code: "ME502", credits: 4, semester: 5 },
-    { name: "Industrial Engineering", code: "ME503", credits: 4, semester: 5 },
-    { name: "Robotics", code: "ME601", credits: 4, semester: 6 },
-    { name: "Finite Element Analysis", code: "ME602", credits: 4, semester: 6 },
-    { name: "Power Plant Engineering", code: "ME603", credits: 4, semester: 6 },
+    { name: "Engineering Mathematics", code: "MA101", credits: 4 },
+    { name: "Engineering Mechanics", code: "ME101", credits: 4 },
+    { name: "Thermodynamics", code: "ME201", credits: 4 },
+    { name: "Fluid Mechanics", code: "ME302", credits: 4 },
+    { name: "Heat Transfer", code: "ME401", credits: 4 },
+    { name: "Machine Design", code: "ME402", credits: 4 },
   ],
   IT: [
-    {
-      name: "Engineering Mathematics I",
-      code: "MA101",
-      credits: 4,
-      semester: 1,
-    },
-    { name: "Engineering Physics", code: "PH101", credits: 4, semester: 1 },
-    { name: "Programming in C", code: "IT101", credits: 4, semester: 1 },
-    {
-      name: "Engineering Mathematics II",
-      code: "MA102",
-      credits: 4,
-      semester: 2,
-    },
-    { name: "Data Structures", code: "IT201", credits: 4, semester: 2 },
-    { name: "Digital Logic Design", code: "IT202", credits: 4, semester: 2 },
-    {
-      name: "Object Oriented Programming",
-      code: "IT301",
-      credits: 4,
-      semester: 3,
-    },
-    { name: "Database Systems", code: "IT302", credits: 4, semester: 3 },
-    { name: "Computer Networks", code: "IT303", credits: 4, semester: 3 },
-    { name: "Operating Systems", code: "IT401", credits: 4, semester: 4 },
-    { name: "Software Engineering", code: "IT402", credits: 4, semester: 4 },
-    { name: "Web Development", code: "IT403", credits: 4, semester: 4 },
-    { name: "Mobile App Development", code: "IT501", credits: 4, semester: 5 },
-    { name: "Information Security", code: "IT502", credits: 4, semester: 5 },
-    { name: "Data Mining", code: "IT503", credits: 4, semester: 5 },
-    { name: "Cloud Infrastructure", code: "IT601", credits: 4, semester: 6 },
-    { name: "Blockchain Technology", code: "IT602", credits: 4, semester: 6 },
-    { name: "Full Stack Development", code: "IT603", credits: 4, semester: 6 },
+    { name: "Engineering Mathematics", code: "MA101", credits: 4 },
+    { name: "Programming in C", code: "IT101", credits: 4 },
+    { name: "Data Structures", code: "IT201", credits: 4 },
+    { name: "Web Development", code: "IT403", credits: 4 },
+    { name: "Information Security", code: "IT502", credits: 4 },
+    { name: "Cloud Computing", code: "IT601", credits: 4 },
   ],
 };
-
-// Use CSE subjects for CE and EEE as well with some modifications
-subjectsByBranch["CE"] = [
-  { name: "Engineering Mathematics I", code: "MA101", credits: 4, semester: 1 },
-  { name: "Engineering Physics", code: "PH101", credits: 4, semester: 1 },
-  { name: "Engineering Mechanics", code: "CE101", credits: 4, semester: 1 },
-  {
-    name: "Engineering Mathematics II",
-    code: "MA102",
-    credits: 4,
-    semester: 2,
-  },
-  { name: "Surveying", code: "CE201", credits: 4, semester: 2 },
-  { name: "Building Materials", code: "CE202", credits: 4, semester: 2 },
-  { name: "Structural Analysis", code: "CE301", credits: 4, semester: 3 },
-  { name: "Geotechnical Engineering", code: "CE302", credits: 4, semester: 3 },
-  { name: "Hydraulics", code: "CE303", credits: 4, semester: 3 },
-  { name: "Concrete Technology", code: "CE401", credits: 4, semester: 4 },
-  {
-    name: "Transportation Engineering",
-    code: "CE402",
-    credits: 4,
-    semester: 4,
-  },
-  { name: "Environmental Engineering", code: "CE403", credits: 4, semester: 4 },
-  { name: "Steel Structures", code: "CE501", credits: 4, semester: 5 },
-  { name: "Water Resources", code: "CE502", credits: 4, semester: 5 },
-  { name: "Construction Management", code: "CE503", credits: 4, semester: 5 },
-  { name: "Earthquake Engineering", code: "CE601", credits: 4, semester: 6 },
-  { name: "Smart Cities", code: "CE602", credits: 4, semester: 6 },
-  { name: "Green Building", code: "CE603", credits: 4, semester: 6 },
-];
-
-subjectsByBranch["EEE"] = [
-  { name: "Engineering Mathematics I", code: "MA101", credits: 4, semester: 1 },
-  { name: "Engineering Physics", code: "PH101", credits: 4, semester: 1 },
-  {
-    name: "Basic Electrical Engineering",
-    code: "EE101",
-    credits: 4,
-    semester: 1,
-  },
-  {
-    name: "Engineering Mathematics II",
-    code: "MA102",
-    credits: 4,
-    semester: 2,
-  },
-  { name: "Circuit Theory", code: "EE201", credits: 4, semester: 2 },
-  { name: "Electromagnetic Fields", code: "EE202", credits: 4, semester: 2 },
-  { name: "Electrical Machines I", code: "EE301", credits: 4, semester: 3 },
-  { name: "Power Systems I", code: "EE302", credits: 4, semester: 3 },
-  { name: "Control Systems", code: "EE303", credits: 4, semester: 3 },
-  { name: "Electrical Machines II", code: "EE401", credits: 4, semester: 4 },
-  { name: "Power Electronics", code: "EE402", credits: 4, semester: 4 },
-  { name: "Instrumentation", code: "EE403", credits: 4, semester: 4 },
-  { name: "High Voltage Engineering", code: "EE501", credits: 4, semester: 5 },
-  { name: "Renewable Energy", code: "EE502", credits: 4, semester: 5 },
-  { name: "Smart Grid", code: "EE503", credits: 4, semester: 5 },
-  { name: "Electric Vehicles", code: "EE601", credits: 4, semester: 6 },
-  { name: "Power Quality", code: "EE602", credits: 4, semester: 6 },
-  { name: "Energy Management", code: "EE603", credits: 4, semester: 6 },
-];
 
 function randomElement<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -344,47 +69,45 @@ function randomNumber(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function generateEmail(
-  firstName: string,
-  lastName: string,
-  rollNumber: string,
-): string {
-  return `${rollNumber.toLowerCase()}@college.edu`.replace(/\s/g, "");
-}
-
 function generatePhone(): string {
   return `+91${randomNumber(7000000000, 9999999999)}`;
 }
 
 function randomDate(start: Date, end: Date): Date {
-  return new Date(
-    start.getTime() + Math.random() * (end.getTime() - start.getTime()),
-  );
+  return new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
 }
 
 async function main() {
-  console.log("🌱 Starting B.Tech College seed...");
+  console.log("🌱 Starting optimized seed...");
+  const startTime = Date.now();
 
-  // Clear existing data
-  await prisma.alert.deleteMany();
-  await prisma.assignmentSubmission.deleteMany();
-  await prisma.assignment.deleteMany();
-  await prisma.attendance.deleteMany();
-  await prisma.mark.deleteMany();
-  await prisma.exam.deleteMany();
-  await prisma.staffSubject.deleteMany();
-  await prisma.subject.deleteMany();
-  await prisma.student.deleteMany();
-  await prisma.class.deleteMany();
-  await prisma.teacher.deleteMany();
-  await prisma.staff.deleteMany();
-  await prisma.user.deleteMany();
+  // Clear existing data in correct order
+  console.log("🗑️  Clearing existing data...");
+  await prisma.$transaction([
+    prisma.alert.deleteMany(),
+    prisma.assignmentSubmission.deleteMany(),
+    prisma.assignment.deleteMany(),
+    prisma.attendance.deleteMany(),
+    prisma.mark.deleteMany(),
+    prisma.exam.deleteMany(),
+    prisma.staffSubject.deleteMany(),
+    prisma.subject.deleteMany(),
+    prisma.student.deleteMany(),
+    prisma.class.deleteMany(),
+    prisma.teacher.deleteMany(),
+    prisma.staff.deleteMany(),
+    prisma.user.deleteMany(),
+  ]);
+  console.log("✓ Cleared in", Date.now() - startTime, "ms");
 
-  console.log("🗑️  Cleared existing data");
+  // Hash passwords once
+  const [adminPassword, staffPassword] = await Promise.all([
+    hash("admin123", 10),
+    hash("staff123", 10),
+  ]);
 
-  // Create Admin User
-  const adminPassword = await hash("admin123", 12);
-  await prisma.user.create({
+  // Create Admin
+  const admin = await prisma.user.create({
     data: {
       email: "admin@edu.com",
       password: adminPassword,
@@ -393,407 +116,229 @@ async function main() {
       isActive: true,
     },
   });
+  console.log("✓ Created admin");
 
-  console.log("👑 Created admin user (HOD)");
-
-  // Create Faculty (Staff) Users
-  const staffPassword = await hash("staff123", 12);
-
+  // Create Staff Users with profiles
   const facultyData = [
-    {
-      name: "Dr. Rajesh Kumar",
-      dept: "Computer Science",
-      empId: "FAC001",
-      email: "rajesh.kumar@edu.com",
-    },
-    {
-      name: "Prof. Lakshmi Narayanan",
-      dept: "Computer Science",
-      empId: "FAC002",
-      email: "lakshmi.n@edu.com",
-    },
-    {
-      name: "Dr. Venkatesh Iyer",
-      dept: "Electronics",
-      empId: "FAC003",
-      email: "venkatesh.i@edu.com",
-    },
-    {
-      name: "Prof. Meenakshi Sundaram",
-      dept: "Electronics",
-      empId: "FAC004",
-      email: "meenakshi.s@edu.com",
-    },
-    {
-      name: "Dr. Karthik Raja",
-      dept: "Mechanical",
-      empId: "FAC005",
-      email: "karthik.r@edu.com",
-    },
-    {
-      name: "Prof. Anitha Kumari",
-      dept: "Civil",
-      empId: "FAC006",
-      email: "anitha.k@edu.com",
-    },
-    {
-      name: "Dr. Prakash Reddy",
-      dept: "Electrical",
-      empId: "FAC007",
-      email: "prakash.r@edu.com",
-    },
-    {
-      name: "Prof. Deepa Sharma",
-      dept: "Information Technology",
-      empId: "FAC008",
-      email: "deepa.s@edu.com",
-    },
+    { name: "Dr. Rajesh Kumar", dept: "Computer Science", empId: "FAC001", email: "rajesh.kumar@edu.com" },
+    { name: "Prof. Lakshmi N", dept: "Computer Science", empId: "FAC002", email: "lakshmi.n@edu.com" },
+    { name: "Dr. Venkatesh Iyer", dept: "Electronics", empId: "FAC003", email: "venkatesh.i@edu.com" },
+    { name: "Prof. Deepa Sharma", dept: "Information Technology", empId: "FAC004", email: "deepa.s@edu.com" },
   ];
 
   const staffUsers = await Promise.all(
-    facultyData.map((faculty) =>
+    facultyData.map((f) =>
       prisma.user.create({
         data: {
-          email: faculty.email,
+          email: f.email,
           password: staffPassword,
-          name: faculty.name,
+          name: f.name,
           role: Role.STAFF,
           isActive: true,
           staffProfile: {
             create: {
-              employeeId: faculty.empId,
-              firstName: faculty.name
-                .split(" ")[0]
-                .replace("Dr.", "")
-                .replace("Prof.", "")
-                .trim(),
-              lastName: faculty.name.split(" ").slice(-1)[0],
-              email: faculty.email,
+              employeeId: f.empId,
+              firstName: f.name.split(" ").slice(-2)[0],
+              lastName: f.name.split(" ").slice(-1)[0],
+              email: f.email,
               phone: generatePhone(),
-              department: faculty.dept,
+              department: f.dept,
             },
           },
         },
         include: { staffProfile: true },
-      }),
-    ),
+      })
+    )
   );
+  console.log("✓ Created", staffUsers.length, "staff users");
 
-  console.log("👩‍🏫 Created faculty users");
+  // Create Teachers
+  const teachers = await prisma.teacher.createManyAndReturn({
+    data: facultyData.map((f) => ({
+      employeeId: f.empId + "_T",
+      firstName: f.name.split(" ").slice(-2)[0],
+      lastName: f.name.split(" ").slice(-1)[0],
+      email: f.email.replace("@edu", ".t@edu"),
+      phone: generatePhone(),
+      department: f.dept,
+    })),
+  });
+  console.log("✓ Created", teachers.length, "teachers");
 
-  // Create Teachers (Professors)
-  const teachers = await Promise.all(
-    facultyData.map((faculty) =>
-      prisma.teacher.create({
-        data: {
-          employeeId: faculty.empId + "_T",
-          firstName: faculty.name
-            .split(" ")[0]
-            .replace("Dr.", "")
-            .replace("Prof.", "")
-            .trim(),
-          lastName: faculty.name.split(" ").slice(-1)[0],
-          email: faculty.email.replace("@college", ".teacher@college"),
-          phone: generatePhone(),
-          department: faculty.dept,
-        },
-      }),
-    ),
-  );
+  // Create Classes
+  const branches = ["CSE", "ECE", "IT", "ME"];
+  const classData = branches.flatMap((branch) => [
+    { name: `B.Tech ${branch}`, section: "A", year: 2024, branchCode: branch },
+    { name: `B.Tech ${branch}`, section: "A", year: 2023, branchCode: branch },
+  ]);
 
-  console.log("👨‍🏫 Created teachers");
-
-  // Create Classes (B.Tech Year + Branch + Section)
-  // Format: "B.Tech CSE" Section "A", Year 1-4
-  const classData: Array<{
-    name: string;
-    section: string;
-    year: number;
-    branchCode: string;
-  }> = [];
-
-  // Create classes for selected branches (CSE, ECE, IT for variety)
-  const selectedBranches = ["CSE", "ECE", "IT", "ME"];
-
-  for (const branchCode of selectedBranches) {
-    const branch = branches.find((b) => b.code === branchCode);
-    if (!branch) continue;
-
-    // Year 1-4, Section A (and B for CSE)
-    for (let year = 1; year <= 4; year++) {
-      classData.push({
-        name: `B.Tech ${branchCode}`,
-        section: "A",
-        year: 2024 - year + 1, // Batch year
-        branchCode,
-      });
-
-      // Add Section B for CSE only
-      if (branchCode === "CSE" && year <= 2) {
-        classData.push({
-          name: `B.Tech ${branchCode}`,
-          section: "B",
-          year: 2024 - year + 1,
-          branchCode,
-        });
-      }
-    }
-  }
-
-  const classes = await Promise.all(
-    classData.map((cls, index) =>
-      prisma.class.create({
-        data: {
-          name: cls.name,
-          section: cls.section,
-          year: cls.year,
-          teacherId: teachers[index % teachers.length].id,
-        },
-      }),
-    ),
-  );
-
-  // Store branch mapping for classes
-  const classBranchMap = new Map<string, string>();
-  classData.forEach((cls, index) => {
-    classBranchMap.set(classes[index].id, cls.branchCode);
+  const classes = await prisma.class.createManyAndReturn({
+    data: classData.map((c, i) => ({
+      name: c.name,
+      section: c.section,
+      year: c.year,
+      teacherId: teachers[i % teachers.length].id,
+    })),
   });
 
-  console.log("🏫 Created B.Tech classes");
+  const classBranchMap = new Map(classData.map((c, i) => [classes[i].id, c.branchCode]));
+  console.log("✓ Created", classes.length, "classes");
 
-  // Create Subjects for each class based on branch
-  const subjects: any[] = [];
-  const subjectStaffMap = new Map<string, string[]>(); // subjectId -> staffIds
+  // Create Subjects
+  const subjectDataList: Array<{ name: string; code: string; credits: number; classId: string; teacherId: string; description: string }> = [];
 
-  for (let i = 0; i < classes.length; i++) {
-    const cls = classes[i];
+  for (const cls of classes) {
     const branchCode = classBranchMap.get(cls.id) || "CSE";
-    const branchSubjects =
-      subjectsByBranch[branchCode] || subjectsByBranch["CSE"];
+    const branchSubjects = subjectsByBranch[branchCode] || subjectsByBranch["CSE"];
 
-    // Calculate current semester based on year
-    const currentYear = 2024;
-    const batchYear = cls.year;
-    const yearsCompleted = currentYear - batchYear;
-    const currentSemester = Math.min(yearsCompleted * 2 + 1, 8); // Odd semester of current year
-
-    // Get subjects for current and previous semesters
-    const relevantSubjects = branchSubjects.filter(
-      (s) => s.semester <= currentSemester,
-    );
-
-    for (const subjectData of relevantSubjects.slice(0, 6)) {
-      // Limit to 6 subjects per class - Generate unique code with branch
-      const uniqueCode = `${subjectData.code}-${branchCode}-${cls.section}-${cls.year}`;
-      const subject = await prisma.subject.create({
-        data: {
-          name: subjectData.name,
-          code: uniqueCode,
-          description: `${subjectData.name} for ${cls.name} ${cls.section} (Batch ${cls.year})`,
-          credits: subjectData.credits,
-          classId: cls.id,
-          teacherId: teachers[Math.floor(Math.random() * teachers.length)].id,
-        },
+    for (const sub of branchSubjects) {
+      subjectDataList.push({
+        name: sub.name,
+        code: `${sub.code}-${branchCode}-${cls.section}-${cls.year}`,
+        credits: sub.credits,
+        classId: cls.id,
+        teacherId: teachers[Math.floor(Math.random() * teachers.length)].id,
+        description: `${sub.name} for ${cls.name}`,
       });
-      subjects.push(subject);
-
-      // Assign faculty to subjects based on department
-      let staffIndex = 0;
-      if (
-        subjectData.name.includes("Programming") ||
-        subjectData.name.includes("Data") ||
-        subjectData.name.includes("Algorithm") ||
-        subjectData.name.includes("Machine") ||
-        subjectData.name.includes("Software")
-      ) {
-        staffIndex = randomNumber(0, 1); // CS faculty
-      } else if (
-        subjectData.name.includes("Circuit") ||
-        subjectData.name.includes("Signal") ||
-        subjectData.name.includes("Communication") ||
-        subjectData.name.includes("VLSI")
-      ) {
-        staffIndex = randomNumber(2, 3); // ECE faculty
-      } else if (
-        subjectData.name.includes("Thermo") ||
-        subjectData.name.includes("Fluid") ||
-        subjectData.name.includes("Machine Design")
-      ) {
-        staffIndex = 4; // ME faculty
-      } else if (
-        subjectData.name.includes("Structural") ||
-        subjectData.name.includes("Concrete")
-      ) {
-        staffIndex = 5; // CE faculty
-      } else if (
-        subjectData.name.includes("Power") ||
-        subjectData.name.includes("Electrical")
-      ) {
-        staffIndex = 6; // EEE faculty
-      } else if (
-        subjectData.name.includes("Web") ||
-        subjectData.name.includes("Mobile") ||
-        subjectData.name.includes("Cloud")
-      ) {
-        staffIndex = 7; // IT faculty
-      } else {
-        staffIndex = randomNumber(0, 7);
-      }
-
-      const staffProfile = staffUsers[staffIndex]?.staffProfile;
-      if (staffProfile) {
-        await prisma.staffSubject.create({
-          data: {
-            staffId: staffProfile.id,
-            subjectId: subject.id,
-          },
-        });
-      }
     }
   }
 
-  console.log("📚 Created subjects and faculty assignments");
+  const subjects = await prisma.subject.createManyAndReturn({
+    data: subjectDataList,
+  });
+  console.log("✓ Created", subjects.length, "subjects");
 
-  // Create Students
-  const students: any[] = [];
+  // Create StaffSubject assignments
+  const staffSubjectData = subjects.map((sub, i) => ({
+    staffId: staffUsers[i % staffUsers.length].staffProfile!.id,
+    subjectId: sub.id,
+  }));
+
+  await prisma.staffSubject.createMany({ data: staffSubjectData });
+  console.log("✓ Created staff-subject assignments");
+
+  // Create Students - 15 per class = 120 total
+  const studentDataList: Array<any> = [];
+
   for (const cls of classes) {
     const branchCode = classBranchMap.get(cls.id) || "CSE";
-    const studentsPerClass = branchCode === "CSE" ? 60 : 45; // More students in CSE
-    const actualStudents = Math.min(studentsPerClass, 20); // Limit for demo
 
-    for (let i = 0; i < actualStudents; i++) {
+    for (let i = 0; i < 15; i++) {
       const firstName = randomElement(firstNames);
       const lastName = randomElement(lastNames);
       const rollNumber = `${cls.year}${branchCode}${cls.section}${String(i + 1).padStart(3, "0")}`;
 
-      const student = await prisma.student.create({
-        data: {
-          rollNumber,
-          firstName,
-          lastName,
-          email: generateEmail(firstName, lastName, rollNumber),
-          phone: generatePhone(),
-          dateOfBirth: randomDate(new Date(2000, 0, 1), new Date(2005, 11, 31)),
-          gender: randomElement([Gender.MALE, Gender.FEMALE]),
-          address: `${randomNumber(1, 500)}, ${randomElement(["MG Road", "Jubilee Hills", "Banjara Hills", "Koramangala", "Whitefield", "Electronic City", "HITEC City"])}, ${randomElement(["Bangalore", "Hyderabad", "Chennai", "Pune", "Mumbai"])}`,
-          guardianName: `${randomElement(firstNames)} ${lastName}`,
-          guardianPhone: generatePhone(),
-          classId: cls.id,
-        },
+      studentDataList.push({
+        rollNumber,
+        firstName,
+        lastName,
+        email: `${rollNumber.toLowerCase()}@college.edu`,
+        phone: generatePhone(),
+        dateOfBirth: randomDate(new Date(2000, 0, 1), new Date(2004, 11, 31)),
+        gender: randomElement([Gender.MALE, Gender.FEMALE]),
+        address: randomElement(addresses),
+        guardianName: `${randomElement(firstNames)} ${lastName}`,
+        guardianPhone: generatePhone(),
+        classId: cls.id,
       });
-      students.push(student);
     }
   }
 
-  console.log("👨‍🎓 Created B.Tech students");
+  const students = await prisma.student.createManyAndReturn({
+    data: studentDataList,
+  });
+  console.log("✓ Created", students.length, "students");
 
-  // Create Exams (University pattern)
+  // Create Exams - 3 per subject
+  const examDataList: Array<any> = [];
   const examTypes = [
-    { name: "Internal Assessment 1", type: ExamType.UNIT_TEST, maxMarks: 20 },
-    { name: "Internal Assessment 2", type: ExamType.UNIT_TEST, maxMarks: 20 },
-    { name: "Mid Semester", type: ExamType.MID_TERM, maxMarks: 30 },
-    { name: "End Semester", type: ExamType.FINAL, maxMarks: 70 },
-    { name: "Lab Practical", type: ExamType.PRACTICAL, maxMarks: 30 },
+    { name: "Internal Test 1", type: ExamType.UNIT_TEST, maxMarks: 20, passingMarks: 8 },
+    { name: "Mid Semester", type: ExamType.MID_TERM, maxMarks: 30, passingMarks: 12 },
+    { name: "End Semester", type: ExamType.FINAL, maxMarks: 70, passingMarks: 28 },
   ];
 
-  const exams: any[] = [];
   for (const subject of subjects) {
     for (const examType of examTypes) {
-      // Skip practical for non-lab subjects
-      if (
-        examType.type === ExamType.PRACTICAL &&
-        !subject.name.includes("Lab") &&
-        !subject.name.includes("Programming") &&
-        !subject.name.includes("Practical")
-      ) {
-        continue;
-      }
-
-      const exam = await prisma.exam.create({
-        data: {
-          name: `${examType.name} - ${subject.name}`,
-          type: examType.type,
-          date: randomDate(new Date(2024, 0, 1), new Date(2024, 11, 31)),
-          maxMarks: examType.maxMarks,
-          passingMarks: Math.floor(examType.maxMarks * 0.4), // 40% passing
-          subjectId: subject.id,
-        },
+      examDataList.push({
+        name: `${examType.name} - ${subject.name}`,
+        type: examType.type,
+        date: randomDate(new Date(2024, 0, 1), new Date(2024, 11, 31)),
+        maxMarks: examType.maxMarks,
+        passingMarks: examType.passingMarks,
+        subjectId: subject.id,
       });
-      exams.push(exam);
     }
   }
 
-  console.log("📝 Created exams");
+  const exams = await prisma.exam.createManyAndReturn({
+    data: examDataList,
+  });
+  console.log("✓ Created", exams.length, "exams");
 
-  // Create Marks
+  // Create Marks in batches
+  console.log("📝 Creating marks...");
+  const marksDataList: Array<any> = [];
+
+  // Create a map of classId -> subjectIds for quick lookup
+  const classSubjectsMap = new Map<string, string[]>();
+  for (const subject of subjects) {
+    const existing = classSubjectsMap.get(subject.classId) || [];
+    existing.push(subject.id);
+    classSubjectsMap.set(subject.classId, existing);
+  }
+
+  // Create a map of subjectId -> examIds
+  const subjectExamsMap = new Map<string, string[]>();
+  for (const exam of exams) {
+    const existing = subjectExamsMap.get(exam.subjectId) || [];
+    existing.push(exam.id);
+    subjectExamsMap.set(exam.subjectId, existing);
+  }
+
+  // Create exam lookup map
+  const examMap = new Map(exams.map(e => [e.id, e]));
+
   for (const student of students) {
-    const studentClass = classes.find((c) => c.id === student.classId);
-    const classSubjects = subjects.filter(
-      (s) => s.classId === studentClass?.id,
-    );
+    const subjectIds = classSubjectsMap.get(student.classId) || [];
+    const basePerformance = randomNumber(45, 90);
 
-    for (const subject of classSubjects) {
-      const subjectExams = exams.filter((e) => e.subjectId === subject.id);
+    for (const subjectId of subjectIds) {
+      const examIds = subjectExamsMap.get(subjectId) || [];
 
-      // Determine student performance level
-      const performanceLevel = Math.random();
-      let basePerformance: number;
-      if (performanceLevel > 0.75) {
-        basePerformance = randomNumber(75, 95); // High performer (O, A+, A)
-      } else if (performanceLevel > 0.35) {
-        basePerformance = randomNumber(55, 75); // Average performer (B+, B, C)
-      } else if (performanceLevel > 0.1) {
-        basePerformance = randomNumber(40, 55); // Below average (D, E)
-      } else {
-        basePerformance = randomNumber(20, 40); // Fail (F)
-      }
-
-      for (const exam of subjectExams) {
-        const variation = randomNumber(-10, 10);
-        const percentage = Math.min(
-          100,
-          Math.max(0, basePerformance + variation),
-        );
+      for (const examId of examIds) {
+        const exam = examMap.get(examId)!;
+        const variation = randomNumber(-15, 15);
+        const percentage = Math.min(100, Math.max(20, basePerformance + variation));
         const marksObtained = Math.round((percentage / 100) * exam.maxMarks);
 
-        await prisma.mark.create({
-          data: {
-            marksObtained,
-            remarks:
-              percentage >= 90
-                ? "Outstanding"
-                : percentage >= 75
-                  ? "Excellent"
-                  : percentage >= 60
-                    ? "Good"
-                    : percentage >= 40
-                      ? "Pass"
-                      : "Needs Improvement",
-            studentId: student.id,
-            subjectId: subject.id,
-            examId: exam.id,
-          },
+        marksDataList.push({
+          marksObtained,
+          remarks: percentage >= 75 ? "Good" : percentage >= 40 ? "Pass" : "Needs Improvement",
+          studentId: student.id,
+          subjectId,
+          examId,
         });
       }
     }
   }
 
-  console.log("✅ Created marks");
+  // Batch insert marks
+  const BATCH_SIZE = 500;
+  for (let i = 0; i < marksDataList.length; i += BATCH_SIZE) {
+    const batch = marksDataList.slice(i, i + BATCH_SIZE);
+    await prisma.mark.createMany({ data: batch });
+  }
+  console.log("✓ Created", marksDataList.length, "marks");
 
-  // Create Attendance (last 90 days - one semester)
+  // Create Attendance - last 30 days only
+  console.log("📅 Creating attendance...");
+  const attendanceDataList: Array<any> = [];
   const today = new Date();
-  for (const student of students) {
-    const attendanceRate = Math.random();
-    let presentProbability: number;
-    if (attendanceRate > 0.7) {
-      presentProbability = 0.92; // Good attendance (>85%)
-    } else if (attendanceRate > 0.3) {
-      presentProbability = 0.78; // Average attendance (75-85%)
-    } else {
-      presentProbability = 0.65; // Low attendance (<75%)
-    }
 
-    for (let i = 0; i < 90; i++) {
+  for (const student of students) {
+    const presentProbability = 0.75 + Math.random() * 0.2; // 75-95%
+
+    for (let i = 0; i < 30; i++) {
       const date = new Date(today);
       date.setDate(date.getDate() - i);
 
@@ -806,218 +351,130 @@ async function main() {
         status = AttendanceStatus.PRESENT;
       } else if (rand < presentProbability + 0.05) {
         status = AttendanceStatus.LATE;
-      } else if (rand < presentProbability + 0.08) {
-        status = AttendanceStatus.EXCUSED;
       } else {
         status = AttendanceStatus.ABSENT;
       }
 
-      await prisma.attendance.create({
-        data: {
-          date,
-          status,
-          remarks:
-            status === AttendanceStatus.ABSENT
-              ? "Absent"
-              : status === AttendanceStatus.EXCUSED
-                ? "Medical/OD"
-                : null,
-          studentId: student.id,
-        },
+      attendanceDataList.push({
+        date,
+        status,
+        remarks: status === AttendanceStatus.ABSENT ? "Absent" : null,
+        studentId: student.id,
       });
     }
   }
 
-  console.log("📅 Created attendance records");
-
-  // Create Assignments
-  const assignmentTypes = [
-    "Lab Assignment",
-    "Programming Assignment",
-    "Mini Project",
-    "Case Study",
-    "Technical Report",
-    "Presentation",
-  ];
-
-  const assignments: any[] = [];
-  for (const subject of subjects) {
-    for (let i = 0; i < 3; i++) {
-      const assignment = await prisma.assignment.create({
-        data: {
-          title: `${randomElement(assignmentTypes)} ${i + 1} - ${subject.name}`,
-          description: `Complete the assignment as per the guidelines. Submit before the deadline.`,
-          dueDate: randomDate(new Date(2024, 0, 1), new Date(2024, 11, 31)),
-          maxMarks: randomNumber(20, 50),
-          subjectId: subject.id,
-        },
-      });
-      assignments.push(assignment);
-    }
+  // Batch insert attendance
+  for (let i = 0; i < attendanceDataList.length; i += BATCH_SIZE) {
+    const batch = attendanceDataList.slice(i, i + BATCH_SIZE);
+    await prisma.attendance.createMany({ data: batch });
   }
+  console.log("✓ Created", attendanceDataList.length, "attendance records");
 
-  console.log("📋 Created assignments");
+  // Create Assignments - 2 per subject
+  const assignmentDataList = subjects.map((subject) => ({
+    title: `Assignment 1 - ${subject.name}`,
+    description: "Complete as per guidelines",
+    dueDate: randomDate(new Date(2024, 6, 1), new Date(2024, 11, 31)),
+    maxMarks: 25,
+    subjectId: subject.id,
+  }));
+
+  const assignments = await prisma.assignment.createManyAndReturn({
+    data: assignmentDataList,
+  });
+  console.log("✓ Created", assignments.length, "assignments");
 
   // Create Assignment Submissions
+  console.log("📤 Creating submissions...");
+  const submissionDataList: Array<any> = [];
+
+  // Create assignment lookup by subject
+  const subjectAssignmentMap = new Map<string, string[]>();
+  for (const assignment of assignments) {
+    const existing = subjectAssignmentMap.get(assignment.subjectId) || [];
+    existing.push(assignment.id);
+    subjectAssignmentMap.set(assignment.subjectId, existing);
+  }
+
   for (const student of students) {
-    const studentClass = classes.find((c) => c.id === student.classId);
-    const classSubjects = subjects.filter(
-      (s) => s.classId === studentClass?.id,
-    );
-    const classAssignments = assignments.filter((a) =>
-      classSubjects.some((s) => s.id === a.subjectId),
-    );
+    const subjectIds = classSubjectsMap.get(student.classId) || [];
 
-    for (const assignment of classAssignments) {
-      const submissionChance = Math.random();
-      let status: SubmissionStatus;
-      let marksObtained: number | null = null;
-      let submittedAt: Date | null = null;
+    for (const subjectId of subjectIds) {
+      const assignmentIds = subjectAssignmentMap.get(subjectId) || [];
 
-      if (submissionChance > 0.9) {
-        status = SubmissionStatus.PENDING;
-      } else if (submissionChance > 0.8) {
-        status = SubmissionStatus.LATE;
-        submittedAt = new Date(assignment.dueDate);
-        submittedAt.setDate(submittedAt.getDate() + randomNumber(1, 5));
-        marksObtained = randomNumber(
-          Math.floor(assignment.maxMarks * 0.3),
-          Math.floor(assignment.maxMarks * 0.6),
-        );
-      } else {
-        status = SubmissionStatus.GRADED;
-        submittedAt = randomDate(
-          new Date(assignment.dueDate.getTime() - 7 * 24 * 60 * 60 * 1000),
-          assignment.dueDate,
-        );
-        marksObtained = randomNumber(
-          Math.floor(assignment.maxMarks * 0.5),
-          assignment.maxMarks,
-        );
-      }
+      for (const assignmentId of assignmentIds) {
+        const rand = Math.random();
+        const status = rand > 0.85 ? SubmissionStatus.PENDING : SubmissionStatus.GRADED;
 
-      await prisma.assignmentSubmission.create({
-        data: {
-          submittedAt,
-          marksObtained,
+        submissionDataList.push({
+          submittedAt: status === SubmissionStatus.GRADED ? new Date() : null,
+          marksObtained: status === SubmissionStatus.GRADED ? randomNumber(15, 25) : null,
           status,
-          remarks:
-            status === SubmissionStatus.PENDING
-              ? "Not submitted"
-              : status === SubmissionStatus.LATE
-                ? "Late submission"
-                : "Evaluated",
+          remarks: status === SubmissionStatus.PENDING ? "Not submitted" : "Evaluated",
           studentId: student.id,
-          assignmentId: assignment.id,
-        },
-      });
+          assignmentId,
+        });
+      }
     }
   }
 
-  console.log("📤 Created assignment submissions");
+  for (let i = 0; i < submissionDataList.length; i += BATCH_SIZE) {
+    const batch = submissionDataList.slice(i, i + BATCH_SIZE);
+    await prisma.assignmentSubmission.createMany({ data: batch });
+  }
+  console.log("✓ Created", submissionDataList.length, "submissions");
 
-  // Create Alerts
-  for (const student of students) {
-    const attendanceRecords = await prisma.attendance.findMany({
-      where: { studentId: student.id },
+  // Create Alerts - only for students with issues
+  console.log("🔔 Creating alerts...");
+  const alertDataList: Array<any> = [];
+
+  // Pick random 20% of students for low attendance alerts
+  const lowAttendanceStudents = students.filter(() => Math.random() < 0.2);
+  for (const student of lowAttendanceStudents) {
+    alertDataList.push({
+      type: AlertType.LOW_ATTENDANCE,
+      title: "Attendance Warning",
+      message: "Attendance below 75%. Improve attendance immediately.",
+      studentId: student.id,
     });
-
-    const totalDays = attendanceRecords.length;
-    const presentDays = attendanceRecords.filter(
-      (a) =>
-        a.status === AttendanceStatus.PRESENT ||
-        a.status === AttendanceStatus.LATE,
-    ).length;
-    const attendancePercentage =
-      totalDays > 0 ? (presentDays / totalDays) * 100 : 0;
-
-    // Low attendance alert (below 75% - University requirement)
-    if (attendancePercentage < 75) {
-      await prisma.alert.create({
-        data: {
-          type: AlertType.LOW_ATTENDANCE,
-          title: "Attendance Shortage Warning",
-          message: `Current attendance: ${attendancePercentage.toFixed(1)}%. Minimum 75% required for exam eligibility. ${(75 - attendancePercentage).toFixed(1)}% shortage.`,
-          studentId: student.id,
-        },
-      });
-    }
-
-    // Check academic performance
-    const marks = await prisma.mark.findMany({
-      where: { studentId: student.id },
-      include: { exam: true },
-    });
-
-    const failedExams = marks.filter(
-      (m) => m.marksObtained < m.exam.passingMarks,
-    );
-    if (failedExams.length > 2) {
-      await prisma.alert.create({
-        data: {
-          type: AlertType.POOR_PERFORMANCE,
-          title: "Academic Performance Alert",
-          message: `Failed ${failedExams.length} subjects. Academic counseling recommended. Risk of backlog.`,
-          studentId: student.id,
-        },
-      });
-    }
-
-    // Missing assignments
-    const pendingSubmissions = await prisma.assignmentSubmission.count({
-      where: { studentId: student.id, status: SubmissionStatus.PENDING },
-    });
-
-    if (pendingSubmissions > 2) {
-      await prisma.alert.create({
-        data: {
-          type: AlertType.MISSING_ASSIGNMENT,
-          title: "Pending Assignments",
-          message: `${pendingSubmissions} assignments not submitted. Internal marks at risk.`,
-          studentId: student.id,
-        },
-      });
-    }
-
-    // Top performer recognition
-    const averageScore =
-      marks.length > 0
-        ? marks.reduce(
-            (sum, m) => sum + (m.marksObtained / m.exam.maxMarks) * 100,
-            0,
-          ) / marks.length
-        : 0;
-
-    if (averageScore > 85 && attendancePercentage > 85) {
-      await prisma.alert.create({
-        data: {
-          type: AlertType.IMPROVEMENT,
-          title: "Academic Excellence",
-          message: `Outstanding performance with ${averageScore.toFixed(1)}% average. Eligible for Dean's List / Scholarship.`,
-          studentId: student.id,
-        },
-      });
-    }
   }
 
-  console.log("🔔 Created alerts");
+  // Pick random 15% for poor performance
+  const poorPerformers = students.filter(() => Math.random() < 0.15);
+  for (const student of poorPerformers) {
+    alertDataList.push({
+      type: AlertType.POOR_PERFORMANCE,
+      title: "Academic Alert",
+      message: "Performance below expectations. Please consult advisor.",
+      studentId: student.id,
+    });
+  }
 
+  // Pick random 10% for missing assignments
+  const missingAssignments = students.filter(() => Math.random() < 0.1);
+  for (const student of missingAssignments) {
+    alertDataList.push({
+      type: AlertType.MISSING_ASSIGNMENT,
+      title: "Pending Assignments",
+      message: "Multiple assignments not submitted.",
+      studentId: student.id,
+    });
+  }
+
+  await prisma.alert.createMany({ data: alertDataList });
+  console.log("✓ Created", alertDataList.length, "alerts");
+
+  const totalTime = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log("");
-  console.log("✨ B.Tech College Analytics seed completed!");
+  console.log("✨ Seed completed in", totalTime, "seconds!");
   console.log("");
   console.log("📧 Login Credentials:");
-  console.log("   Admin (HOD): admin@edu.com / admin123");
-  console.log("   ");
-  console.log("   Staff Users (password: staff123):");
-  console.log("   - rajesh.kumar@edu.com (Computer Science)");
-  console.log("   - lakshmi.n@edu.com (Computer Science)");
-  console.log("   - venkatesh.i@edu.com (Electronics)");
-  console.log("   - meenakshi.s@edu.com (Electronics)");
-  console.log("   - karthik.r@edu.com (Mechanical)");
-  console.log("   - anitha.k@edu.com (Civil)");
-  console.log("   - prakash.r@edu.com (Electrical)");
-  console.log("   - deepa.s@edu.com (Information Technology)");
-  console.log("");
+  console.log("   Admin: admin@edu.com / admin123");
+  console.log("   Staff: rajesh.kumar@edu.com / staff123");
+  console.log("   Staff: lakshmi.n@edu.com / staff123");
+  console.log("   Staff: venkatesh.i@edu.com / staff123");
+  console.log("   Staff: deepa.s@edu.com / staff123");
 }
 
 main()

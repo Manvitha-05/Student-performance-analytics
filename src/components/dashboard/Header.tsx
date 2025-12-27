@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Bell, User, LogOut, Settings } from "lucide-react";
+import { Bell, User, LogOut, Settings } from "lucide-react";
 import { useSession, signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 interface HeaderProps {
   title: string;
@@ -12,9 +13,9 @@ interface HeaderProps {
 
 export function Header({ title, subtitle }: HeaderProps) {
   const { data: session } = useSession();
+  const router = useRouter();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
 
   const notifications = [
     {
@@ -61,27 +62,6 @@ export function Header({ title, subtitle }: HeaderProps) {
     justifyContent: "space-between",
     height: "72px",
     padding: "0 28px",
-  };
-
-  const searchContainerStyle: React.CSSProperties = {
-    position: "relative",
-    width: "280px",
-  };
-
-  const searchInputStyle: React.CSSProperties = {
-    width: "100%",
-    height: "44px",
-    padding: "0 16px 0 44px",
-    backgroundColor: searchFocused ? "#fff" : "#fdf2f4",
-    border: searchFocused
-      ? "2px solid #800020"
-      : "1px solid rgba(128, 0, 32, 0.1)",
-    borderRadius: "12px",
-    fontSize: "14px",
-    color: "#1f2937",
-    outline: "none",
-    transition: "all 0.2s ease",
-    boxShadow: searchFocused ? "0 0 0 4px rgba(128, 0, 32, 0.1)" : "none",
   };
 
   const iconButtonStyle: React.CSSProperties = {
@@ -154,34 +134,6 @@ export function Header({ title, subtitle }: HeaderProps) {
 
         {/* Right Section */}
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          {/* Search */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-            style={searchContainerStyle}
-          >
-            <Search
-              style={{
-                position: "absolute",
-                left: "14px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                width: "18px",
-                height: "18px",
-                color: searchFocused ? "#800020" : "#9ca3af",
-                transition: "color 0.2s ease",
-              }}
-            />
-            <input
-              type="text"
-              placeholder="Search students, subjects..."
-              style={searchInputStyle}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-            />
-          </motion.div>
-
           {/* Notifications */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -477,6 +429,10 @@ export function Header({ title, subtitle }: HeaderProps) {
                 >
                   <div style={{ padding: "8px" }}>
                     <button
+                      onClick={() => {
+                        setShowProfile(false);
+                        router.push("/dashboard/settings");
+                      }}
                       style={{
                         display: "flex",
                         alignItems: "center",
@@ -502,6 +458,10 @@ export function Header({ title, subtitle }: HeaderProps) {
                       View Profile
                     </button>
                     <button
+                      onClick={() => {
+                        setShowProfile(false);
+                        router.push("/dashboard/settings");
+                      }}
                       style={{
                         display: "flex",
                         alignItems: "center",

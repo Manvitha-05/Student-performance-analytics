@@ -114,6 +114,8 @@ export function AttendanceDonut({
   excused,
 }: AttendancePieProps) {
   const total = present + absent + late + excused;
+  const hasData = total > 0;
+
   const data = [
     { name: "Present", value: present, color: "#10b981" },
     { name: "Late", value: late, color: "#f59e0b" },
@@ -135,9 +137,9 @@ export function AttendanceDonut({
             className="relative w-40 h-40"
           >
             <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-              {
+              {hasData ? (
                 data.reduce(
-                  (acc, item, index) => {
+                  (acc, item) => {
                     const percentage = (item.value / total) * 100;
                     const dashArray = `${percentage} ${100 - percentage}`;
                     const dashOffset = -acc.offset;
@@ -162,12 +164,21 @@ export function AttendanceDonut({
                   },
                   { elements: [] as React.ReactElement[], offset: 0 },
                 ).elements
-              }
+              ) : (
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="none"
+                  stroke="#e5e7eb"
+                  strokeWidth="12"
+                />
+              )}
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 <p className="text-2xl font-bold text-gray-900">
-                  {((present / total) * 100).toFixed(0)}%
+                  {hasData ? Math.round((present / total) * 100) : 0}%
                 </p>
                 <p className="text-xs text-gray-500">Attendance</p>
               </div>

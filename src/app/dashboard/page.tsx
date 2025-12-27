@@ -692,8 +692,8 @@ export default function DashboardPage() {
                   />
                 </>
               )}
-              <QuickActionButton icon={Download} label="Download Report" />
-              <QuickActionButton icon={FileText} label="Generate Attendance" />
+              <QuickActionButton href="/dashboard/reports" icon={Download} label="Download Report" />
+              <QuickActionButton href="/dashboard/attendance/take" icon={FileText} label="Generate Attendance" />
               <QuickActionButton
                 href="/dashboard/students"
                 icon={Users}

@@ -17,7 +17,9 @@ import {
   CalendarDays,
   ArrowUpRight,
   ArrowDownRight,
+  UserCheck,
 } from "lucide-react";
+import Link from "next/link";
 import { Header } from "@/components/dashboard/Header";
 import {
   AttendanceChart,
@@ -577,34 +579,57 @@ export default function AttendancePage() {
             </select>
           </div>
 
-          <button
-            onClick={handleExport}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "10px 20px",
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#374151",
-              backgroundColor: "#ffffff",
-              border: "1px solid #e5e7eb",
-              borderRadius: "10px",
-              cursor: "pointer",
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#f9fafb";
-              e.currentTarget.style.borderColor = "#d1d5db";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "#ffffff";
-              e.currentTarget.style.borderColor = "#e5e7eb";
-            }}
-          >
-            <Download style={{ width: "18px", height: "18px" }} />
-            Export Report
-          </button>
+          <div style={{ display: "flex", gap: "12px" }}>
+            <Link
+              href="/dashboard/attendance/take"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 20px",
+                fontSize: "14px",
+                fontWeight: 600,
+                color: "#ffffff",
+                backgroundColor: "#800020",
+                border: "none",
+                borderRadius: "10px",
+                cursor: "pointer",
+                textDecoration: "none",
+                transition: "all 0.2s",
+              }}
+            >
+              <UserCheck style={{ width: "18px", height: "18px" }} />
+              Take Attendance
+            </Link>
+            <button
+              onClick={handleExport}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 20px",
+                fontSize: "14px",
+                fontWeight: 500,
+                color: "#374151",
+                backgroundColor: "#ffffff",
+                border: "1px solid #e5e7eb",
+                borderRadius: "10px",
+                cursor: "pointer",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#f9fafb";
+                e.currentTarget.style.borderColor = "#d1d5db";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#ffffff";
+                e.currentTarget.style.borderColor = "#e5e7eb";
+              }}
+            >
+              <Download style={{ width: "18px", height: "18px" }} />
+              Export Report
+            </button>
+          </div>
         </motion.div>
 
         {data && (

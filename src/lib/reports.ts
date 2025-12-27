@@ -109,8 +109,9 @@ export function generateStudentPDF(data: StudentReportData): void {
 export function generateClassPDF(className: string, students: any[]): void {
   const doc = new jsPDF();
 
+  // Header with maroon color
   doc.setFontSize(20);
-  doc.setTextColor(59, 130, 246);
+  doc.setTextColor(128, 0, 32); // Maroon color
   doc.text(`Class Report - ${className}`, 105, 20, { align: 'center' });
 
   doc.setFontSize(10);
@@ -118,21 +119,25 @@ export function generateClassPDF(className: string, students: any[]): void {
   doc.text(`Generated: ${formatDate(new Date())}`, 20, 35);
   doc.text(`Total Students: ${students.length}`, 20, 43);
 
-  const tableData = students.map((s) => [
-    s.rollNumber,
-    `${s.firstName} ${s.lastName}`,
-    `${s.averageMarks.toFixed(1)}%`,
-    getGradeFromPercentage(s.averageMarks),
-    `${s.attendance.toFixed(1)}%`,
-    s.pendingAssignments.toString(),
-  ]);
+  const tableData = students.map((s) => {
+    const attendance = s.attendancePercentage ?? s.attendance ?? 0;
+    const avgMarks = s.averageMarks ?? 0;
+    return [
+      s.rollNumber || '',
+      `${s.firstName || ''} ${s.lastName || ''}`,
+      `${avgMarks.toFixed(1)}%`,
+      getGradeFromPercentage(avgMarks),
+      `${attendance.toFixed(1)}%`,
+      (s.pendingAssignments || 0).toString(),
+    ];
+  });
 
   autoTable(doc, {
     startY: 55,
     head: [['Roll No', 'Name', 'Avg Marks', 'Grade', 'Attendance', 'Pending']],
     body: tableData,
     theme: 'striped',
-    headStyles: { fillColor: [59, 130, 246] },
+    headStyles: { fillColor: [128, 0, 32] }, // Maroon color
     styles: { fontSize: 9 },
   });
 
@@ -182,4 +187,45 @@ export function generateMarksExcel(marksData: any[], className: string): void {
   }));
 
   generateExcel(formattedData, `${className}_marks`);
+}
+
+export function generatePerformanceReportExcel(
+  topStudents: Array<{ name: string; class: string; averageMarks: number; rank: number }>,
+  gradeDistribution: Array<{ grade: string; count: number }>,
+  performanceTrends: Array<{ name: string; average: number; highest: number; lowest: number }>,
+  className?: string
+): void {
+  const workbook = XLSX.utils.book_new();
+
+  // Top Students Sheet
+  const studentsData = topStudents.map((s) => ({
+    'Rank': s.rank,
+    'Student Name': s.name,
+    'Class': s.class,
+    'Average Marks': `${s.averageMarks.toFixed(1)}%`,
+    'Grade': getGradeFromPercentage(s.averageMarks),
+  }));
+  const studentsSheet = XLSX.utils.json_to_sheet(studentsData);
+  XLSX.utils.book_append_sheet(workbook, studentsSheet, 'Top Students');
+
+  // Grade Distribution Sheet
+  const gradeData = gradeDistribution.map((g) => ({
+    'Grade': g.grade,
+    'Number of Students': g.count,
+  }));
+  const gradeSheet = XLSX.utils.json_to_sheet(gradeData);
+  XLSX.utils.book_append_sheet(workbook, gradeSheet, 'Grade Distribution');
+
+  // Performance by Exam Type Sheet
+  const examData = performanceTrends.map((p) => ({
+    'Exam Type': p.name,
+    'Average Score': `${p.average.toFixed(1)}%`,
+    'Highest Score': `${p.highest.toFixed(1)}%`,
+    'Lowest Score': `${p.lowest.toFixed(1)}%`,
+  }));
+  const examSheet = XLSX.utils.json_to_sheet(examData);
+  XLSX.utils.book_append_sheet(workbook, examSheet, 'Exam Performance');
+
+  const filename = className ? `performance_report_${className.replace(/\s/g, '_')}` : 'performance_report';
+  XLSX.writeFile(workbook, `${filename}.xlsx`);
 }

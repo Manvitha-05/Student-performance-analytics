@@ -1,10 +1,9 @@
 "use client";
 
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useRef, useEffect, useState, memo } from "react";
 import {
+  GraduationCap,
   BarChart3,
   Users,
   Calendar,
@@ -12,609 +11,1085 @@ import {
   Bell,
   TrendingUp,
   ArrowRight,
-  CheckCircle2,
-  GraduationCap,
-  Sparkles,
-  Award,
-  BookOpen,
-  Target,
-  Zap,
+  CheckCircle,
   Shield,
-  Globe,
-  Activity,
-  Brain,
-  Rocket,
-  LucideIcon,
+  Zap,
+  ChevronRight,
+  Star,
+  Quote,
+  Menu,
+  X,
 } from "lucide-react";
 
-// Lazy load heavy components
-const AdvancedScene3D = dynamic(
-  () => import("@/components/three/AdvancedScene3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#800020] via-[#6d001a] to-[#5c0017]" />
-    ),
-  },
-);
-
-const LoadingScreen = dynamic(() => import("@/components/LoadingScreen"), {
-  ssr: false,
-});
-
-// Types
-interface Feature {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  gradient: string;
-}
-
-interface Stat {
-  value: number;
-  suffix: string;
-  label: string;
-  icon: LucideIcon;
-}
-
-// Data
-const FEATURES: Feature[] = [
-  {
-    icon: BarChart3,
-    title: "Real-time Analytics",
-    description:
-      "Track student performance with dynamic charts and instant insights powered by AI.",
-    gradient: "from-rose-500 to-pink-600",
-  },
-  {
-    icon: Users,
-    title: "Student Management",
-    description:
-      "Comprehensive profiles with academic history and behavioral analytics.",
-    gradient: "from-violet-500 to-purple-600",
-  },
-  {
-    icon: Calendar,
-    title: "Attendance Tracking",
-    description:
-      "Monitor attendance patterns with ML-powered risk identification.",
-    gradient: "from-blue-500 to-cyan-600",
-  },
-  {
-    icon: FileText,
-    title: "Automated Reports",
-    description:
-      "Generate beautiful PDF and Excel reports with intelligent templates.",
-    gradient: "from-emerald-500 to-teal-600",
-  },
-  {
-    icon: Bell,
-    title: "Smart Alerts",
-    description:
-      "Get notified instantly about critical issues with priority ranking.",
-    gradient: "from-amber-500 to-orange-600",
-  },
-  {
-    icon: TrendingUp,
-    title: "Performance Trends",
-    description:
-      "Analyze progress over time with comparative insights and modeling.",
-    gradient: "from-red-500 to-rose-600",
-  },
-];
-
-const STATS: Stat[] = [
-  { value: 60, suffix: "+", label: "Students", icon: Users },
-  { value: 4, suffix: "", label: "Classes", icon: GraduationCap },
-  { value: 20, suffix: "", label: "Subjects", icon: BookOpen },
-  { value: 95, suffix: "%", label: "Accuracy", icon: Target },
-];
-
-const BENEFITS = [
-  "AI-powered predictive analytics",
-  "Real-time collaboration & sync",
-  "Automated smart workflows",
-  "Advanced 3D visualizations",
-  "Mobile-first design",
-  "Enterprise-grade security",
-];
-
-const METRICS = [
-  { value: 40, suffix: "%", label: "Time Saved", icon: Zap },
-  { value: 25, suffix: "%", label: "Better Tracking", icon: Activity },
-  { value: 90, suffix: "%", label: "Accuracy", icon: Target },
-  { value: 100, suffix: "%", label: "Automated", icon: Rocket },
-];
-
-// Animated counter
-const AnimatedCounter = memo(function AnimatedCounter({
-  value,
-  suffix = "",
-}: {
-  value: number;
-  suffix?: string;
-}) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+export default function LandingPage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (!isInView) return;
-    let current = 0;
-    const increment = value / 40;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= value) {
-        setCount(value);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, 40);
-    return () => clearInterval(timer);
-  }, [isInView, value]);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {count}
-      {suffix}
-    </span>
-  );
-});
-
-// Main Component
-export default function HomePage() {
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-
-  return (
-    <>
-      <LoadingScreen />
-
-      <main className="min-h-screen bg-white">
-        {/* ==================== HERO SECTION ==================== */}
-        <section
-          ref={heroRef}
-          className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#ffffff",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+      }}
+    >
+      {/* Navigation */}
+      <nav
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 50,
+          backgroundColor: scrolled ? "rgba(255,255,255,0.95)" : "transparent",
+          backdropFilter: scrolled ? "blur(10px)" : "none",
+          borderBottom: scrolled ? "1px solid #e5e7eb" : "none",
+          transition: "all 0.3s ease",
+        }}
+      >
+        <div
           style={{
-            background:
-              "linear-gradient(145deg, #800020 0%, #6d001a 40%, #5c0017 100%)",
+            maxWidth: "1280px",
+            margin: "0 auto",
+            padding: "0 24px",
           }}
         >
-          <AdvancedScene3D />
-
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#5c0017]/50 pointer-events-none" />
-
-          {/* Hero Content */}
-          <motion.div
-            style={{ y: heroY, opacity: heroOpacity }}
-            className="relative z-10 w-full"
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              height: "72px",
+            }}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8 }}
-                className="text-center"
+            {/* Logo */}
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div
+                style={{
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "12px",
+                  background: "linear-gradient(135deg, #800020 0%, #a91d4a 100%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  boxShadow: "0 4px 14px rgba(128, 0, 32, 0.3)",
+                }}
               >
-                {/* Badge */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium mb-8 backdrop-blur-sm"
-                >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>Next-Gen Analytics Platform</span>
-                  <span className="px-2 py-0.5 rounded-full bg-white/20 text-xs font-semibold">
-                    v2.0
-                  </span>
-                </motion.div>
+                <GraduationCap style={{ width: "26px", height: "26px", color: "#ffffff" }} />
+              </div>
+              <span
+                style={{
+                  fontSize: "22px",
+                  fontWeight: 700,
+                  color: scrolled ? "#1f2937" : "#800020",
+                }}
+              >
+                EduAnalytics
+              </span>
+            </div>
 
-                {/* Heading */}
-                <motion.h1
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.7 }}
-                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-none tracking-tight mb-6"
-                >
-                  Transform
-                  <br />
-                  <span className="bg-gradient-to-r from-white via-pink-100 to-white bg-clip-text text-transparent">
-                    Education
-                  </span>
-                </motion.h1>
+            {/* Desktop Navigation */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "32px",
+              }}
+              className="desktop-nav"
+            >
+              <a
+                href="#features"
+                style={{
+                  color: scrolled ? "#4b5563" : "#374151",
+                  textDecoration: "none",
+                  fontWeight: 500,
+                  fontSize: "15px",
+                }}
+              >
+                Features
+              </a>
+              <a
+                href="#testimonials"
+                style={{
+                  color: scrolled ? "#4b5563" : "#374151",
+                  textDecoration: "none",
+                  fontWeight: 500,
+                  fontSize: "15px",
+                }}
+              >
+                Testimonials
+              </a>
+              <a
+                href="#pricing"
+                style={{
+                  color: scrolled ? "#4b5563" : "#374151",
+                  textDecoration: "none",
+                  fontWeight: 500,
+                  fontSize: "15px",
+                }}
+              >
+                Pricing
+              </a>
+              <Link
+                href="/login"
+                style={{
+                  padding: "10px 24px",
+                  backgroundColor: "#800020",
+                  color: "#ffffff",
+                  borderRadius: "10px",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                  fontSize: "15px",
+                  boxShadow: "0 4px 14px rgba(128, 0, 32, 0.25)",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                Sign In
+              </Link>
+            </div>
 
-                {/* Subtitle */}
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                  className="text-lg sm:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed"
-                >
-                  Harness{" "}
-                  <span className="text-pink-200 font-semibold">
-                    AI-powered analytics
-                  </span>{" "}
-                  to revolutionize student performance tracking and drive better
-                  outcomes.
-                </motion.p>
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              style={{
+                display: "none",
+                padding: "8px",
+                backgroundColor: "transparent",
+                border: "none",
+                cursor: "pointer",
+                color: "#374151",
+              }}
+              className="mobile-menu-btn"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
 
-                {/* CTA Buttons */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.6 }}
-                  className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-                >
-                  <Link href="/dashboard">
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="flex items-center gap-2 px-8 py-4 bg-white text-[#800020] rounded-xl font-semibold text-base shadow-xl hover:shadow-2xl transition-shadow"
-                    >
-                      <Rocket className="w-5 h-5" />
-                      Launch Dashboard
-                      <ArrowRight className="w-4 h-4" />
-                    </motion.button>
-                  </Link>
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div
+            style={{
+              position: "absolute",
+              top: "72px",
+              left: 0,
+              right: 0,
+              backgroundColor: "#ffffff",
+              borderBottom: "1px solid #e5e7eb",
+              padding: "16px 24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            <a href="#features" style={{ color: "#374151", textDecoration: "none", fontWeight: 500 }}>
+              Features
+            </a>
+            <a href="#testimonials" style={{ color: "#374151", textDecoration: "none", fontWeight: 500 }}>
+              Testimonials
+            </a>
+            <a href="#pricing" style={{ color: "#374151", textDecoration: "none", fontWeight: 500 }}>
+              Pricing
+            </a>
+            <Link
+              href="/login"
+              style={{
+                padding: "12px 24px",
+                backgroundColor: "#800020",
+                color: "#ffffff",
+                borderRadius: "10px",
+                textDecoration: "none",
+                fontWeight: 600,
+                textAlign: "center",
+              }}
+            >
+              Sign In
+            </Link>
+          </div>
+        )}
+      </nav>
 
-                  <Link href="#features">
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="px-8 py-4 border-2 border-white/30 text-white rounded-xl font-semibold text-base backdrop-blur-sm hover:bg-white/10 hover:border-white/50 transition-all"
-                    >
-                      Explore Features
-                    </motion.button>
-                  </Link>
-                </motion.div>
+      {/* Hero Section */}
+      <section
+        style={{
+          position: "relative",
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          background: "linear-gradient(135deg, #fdf2f4 0%, #ffffff 50%, #f0f9ff 100%)",
+          overflow: "hidden",
+        }}
+      >
+        {/* Background Pattern */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `radial-gradient(circle at 1px 1px, #e5e7eb 1px, transparent 0)`,
+            backgroundSize: "40px 40px",
+            opacity: 0.5,
+          }}
+        />
+
+        {/* Decorative Elements */}
+        <div
+          style={{
+            position: "absolute",
+            top: "10%",
+            right: "10%",
+            width: "400px",
+            height: "400px",
+            background: "linear-gradient(135deg, rgba(128,0,32,0.08) 0%, transparent 70%)",
+            borderRadius: "50%",
+            filter: "blur(60px)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            bottom: "10%",
+            left: "5%",
+            width: "300px",
+            height: "300px",
+            background: "linear-gradient(135deg, rgba(59,130,246,0.08) 0%, transparent 70%)",
+            borderRadius: "50%",
+            filter: "blur(60px)",
+          }}
+        />
+
+        <div
+          style={{
+            position: "relative",
+            maxWidth: "1280px",
+            margin: "0 auto",
+            padding: "120px 24px 80px",
+            width: "100%",
+          }}
+        >
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "64px",
+              alignItems: "center",
+            }}
+          >
+            {/* Left Content */}
+            <div>
+              {/* Badge */}
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "8px 16px",
+                  backgroundColor: "rgba(128,0,32,0.1)",
+                  borderRadius: "100px",
+                  marginBottom: "24px",
+                }}
+              >
+                <Zap style={{ width: "16px", height: "16px", color: "#800020" }} />
+                <span style={{ fontSize: "14px", fontWeight: 600, color: "#800020" }}>
+                  Trusted by 500+ Schools
+                </span>
+              </div>
+
+              {/* Heading */}
+              <h1
+                style={{
+                  fontSize: "clamp(36px, 5vw, 60px)",
+                  fontWeight: 800,
+                  color: "#111827",
+                  lineHeight: 1.1,
+                  marginBottom: "24px",
+                }}
+              >
+                Transform Student
+                <br />
+                <span
+                  style={{
+                    background: "linear-gradient(135deg, #800020 0%, #a91d4a 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  Performance Tracking
+                </span>
+              </h1>
+
+              {/* Subtitle */}
+              <p
+                style={{
+                  fontSize: "18px",
+                  color: "#6b7280",
+                  lineHeight: 1.7,
+                  marginBottom: "32px",
+                  maxWidth: "500px",
+                }}
+              >
+                The all-in-one platform for schools to track attendance, monitor academic
+                performance, generate reports, and drive student success with data-driven insights.
+              </p>
+
+              {/* CTA Buttons */}
+              <div style={{ display: "flex", gap: "16px", marginBottom: "48px" }}>
+                <Link
+                  href="/login"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "16px 32px",
+                    backgroundColor: "#800020",
+                    color: "#ffffff",
+                    borderRadius: "12px",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                    fontSize: "16px",
+                    boxShadow: "0 8px 24px rgba(128, 0, 32, 0.3)",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  Get Started Free
+                  <ArrowRight style={{ width: "20px", height: "20px" }} />
+                </Link>
+                <Link
+                  href="/dashboard"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "16px 32px",
+                    backgroundColor: "#ffffff",
+                    color: "#374151",
+                    borderRadius: "12px",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                    fontSize: "16px",
+                    border: "2px solid #e5e7eb",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  View Demo
+                </Link>
+              </div>
+
+              {/* Trust Indicators */}
+              <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <CheckCircle style={{ width: "20px", height: "20px", color: "#10b981" }} />
+                  <span style={{ fontSize: "14px", color: "#6b7280" }}>Free 14-day trial</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <Shield style={{ width: "20px", height: "20px", color: "#10b981" }} />
+                  <span style={{ fontSize: "14px", color: "#6b7280" }}>Secure & Private</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Content - Dashboard Preview */}
+            <div style={{ position: "relative" }}>
+              <div
+                style={{
+                  backgroundColor: "#ffffff",
+                  borderRadius: "24px",
+                  padding: "24px",
+                  boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.15)",
+                  border: "1px solid #e5e7eb",
+                }}
+              >
+                {/* Mini Dashboard Header */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: "24px",
+                  }}
+                >
+                  <div>
+                    <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#111827", margin: 0 }}>
+                      Dashboard Overview
+                    </h3>
+                    <p style={{ fontSize: "14px", color: "#6b7280", margin: "4px 0 0" }}>
+                      Real-time analytics
+                    </p>
+                  </div>
+                  <div
+                    style={{
+                      padding: "8px 16px",
+                      backgroundColor: "#dcfce7",
+                      borderRadius: "100px",
+                      color: "#166534",
+                      fontSize: "13px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    Live Data
+                  </div>
+                </div>
 
                 {/* Stats Grid */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.6 }}
-                  className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
-                >
-                  {STATS.map((stat, i) => {
-                    const Icon = stat.icon;
-                    return (
-                      <motion.div
-                        key={stat.label}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.7 + i * 0.1, duration: 0.4 }}
-                        className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all"
-                      >
-                        <Icon className="w-5 h-5 text-white/60 mb-2 mx-auto" />
-                        <p className="text-3xl lg:text-4xl font-bold text-white">
-                          <AnimatedCounter
-                            value={stat.value}
-                            suffix={stat.suffix}
-                          />
-                        </p>
-                        <p className="text-xs text-white/70 font-medium uppercase tracking-wide mt-1">
-                          {stat.label}
-                        </p>
-                      </motion.div>
-                    );
-                  })}
-                </motion.div>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 0.8 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
-          >
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="flex flex-col items-center gap-2"
-            >
-              <span className="text-white/50 text-xs font-medium uppercase tracking-wider">
-                Scroll
-              </span>
-              <div className="w-5 h-8 rounded-full border-2 border-white/30 flex items-start justify-center p-1.5">
-                <motion.div
-                  animate={{ opacity: [0.3, 1, 0.3], y: [0, 6, 0] }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: "16px",
+                    marginBottom: "24px",
                   }}
-                  className="w-1 h-1.5 bg-white/70 rounded-full"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* ==================== FEATURES SECTION ==================== */}
-        <section id="features" className="py-20 lg:py-28 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Section Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-16"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#800020]/10 text-[#800020] text-sm font-semibold mb-6">
-                <Zap className="w-4 h-4" />
-                Features
-              </div>
-
-              <h2 className="text-4xl sm:text-5xl font-black text-gray-900 mb-4">
-                Everything you need
-              </h2>
-
-              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-                Powerful tools designed to transform how you track and improve
-                student outcomes.
-              </p>
-            </motion.div>
-
-            {/* Features Grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {FEATURES.map((feature, i) => {
-                const Icon = feature.icon;
-                return (
-                  <motion.div
-                    key={feature.title}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                  >
-                    <div className="h-full bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:border-[#800020]/20 transition-all duration-300 group">
-                      {/* Icon */}
-                      <div
-                        className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4 shadow-lg`}
+                >
+                  {[
+                    { label: "Total Students", value: "2,458", change: "+12%", color: "#800020" },
+                    { label: "Avg Attendance", value: "94.2%", change: "+3%", color: "#059669" },
+                    { label: "Pass Rate", value: "89.5%", change: "+5%", color: "#2563eb" },
+                    { label: "Active Staff", value: "48", change: "+2", color: "#7c3aed" },
+                  ].map((stat, index) => (
+                    <div
+                      key={index}
+                      style={{
+                        padding: "20px",
+                        backgroundColor: "#f9fafb",
+                        borderRadius: "16px",
+                        border: "1px solid #f3f4f6",
+                      }}
+                    >
+                      <p
+                        style={{
+                          fontSize: "13px",
+                          color: "#6b7280",
+                          margin: "0 0 8px",
+                          fontWeight: 500,
+                        }}
                       >
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#800020] transition-colors">
-                        {feature.title}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-gray-500 text-sm leading-relaxed">
-                        {feature.description}
+                        {stat.label}
                       </p>
-
-                      {/* Bottom line */}
-                      <div
-                        className={`h-1 bg-gradient-to-r ${feature.gradient} rounded-full mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
-                      />
+                      <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
+                        <span
+                          style={{
+                            fontSize: "28px",
+                            fontWeight: 700,
+                            color: stat.color,
+                          }}
+                        >
+                          {stat.value}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: "13px",
+                            color: "#10b981",
+                            fontWeight: 600,
+                          }}
+                        >
+                          {stat.change}
+                        </span>
+                      </div>
                     </div>
-                  </motion.div>
-                );
-              })}
+                  ))}
+                </div>
+
+                {/* Mini Chart Placeholder */}
+                <div
+                  style={{
+                    height: "120px",
+                    backgroundColor: "#f9fafb",
+                    borderRadius: "16px",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "space-around",
+                    padding: "16px",
+                    gap: "8px",
+                  }}
+                >
+                  {[65, 45, 80, 55, 70, 90, 60, 75, 85, 50, 95, 70].map((height, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        width: "100%",
+                        height: `${height}%`,
+                        backgroundColor: i === 10 ? "#800020" : "#e5e7eb",
+                        borderRadius: "6px",
+                        transition: "all 0.3s ease",
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Floating Card */}
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: "-30px",
+                  left: "-40px",
+                  backgroundColor: "#ffffff",
+                  borderRadius: "16px",
+                  padding: "16px 20px",
+                  boxShadow: "0 10px 40px rgba(0, 0, 0, 0.12)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  border: "1px solid #f3f4f6",
+                }}
+              >
+                <div
+                  style={{
+                    width: "48px",
+                    height: "48px",
+                    borderRadius: "12px",
+                    backgroundColor: "#dcfce7",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <TrendingUp style={{ width: "24px", height: "24px", color: "#166534" }} />
+                </div>
+                <div>
+                  <p style={{ fontSize: "14px", fontWeight: 600, color: "#111827", margin: 0 }}>
+                    Performance Up
+                  </p>
+                  <p style={{ fontSize: "24px", fontWeight: 700, color: "#166534", margin: 0 }}>
+                    +23%
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ==================== BENEFITS SECTION ==================== */}
-        <section className="py-20 lg:py-28 relative overflow-hidden">
-          {/* Background */}
+      {/* Features Section */}
+      <section id="features" style={{ padding: "120px 24px", backgroundColor: "#ffffff" }}>
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+          {/* Section Header */}
+          <div style={{ textAlign: "center", marginBottom: "80px" }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "8px 16px",
+                backgroundColor: "rgba(128,0,32,0.1)",
+                borderRadius: "100px",
+                marginBottom: "16px",
+              }}
+            >
+              <span style={{ fontSize: "14px", fontWeight: 600, color: "#800020" }}>
+                POWERFUL FEATURES
+              </span>
+            </div>
+            <h2
+              style={{
+                fontSize: "clamp(32px, 4vw, 48px)",
+                fontWeight: 800,
+                color: "#111827",
+                marginBottom: "16px",
+              }}
+            >
+              Everything you need to succeed
+            </h2>
+            <p
+              style={{
+                fontSize: "18px",
+                color: "#6b7280",
+                maxWidth: "600px",
+                margin: "0 auto",
+              }}
+            >
+              Comprehensive tools designed to streamline education management and improve student
+              outcomes.
+            </p>
+          </div>
+
+          {/* Features Grid */}
           <div
-            className="absolute inset-0"
             style={{
-              background:
-                "linear-gradient(145deg, #800020 0%, #6d001a 40%, #5c0017 100%)",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
+              gap: "32px",
             }}
-          />
+          >
+            {[
+              {
+                icon: BarChart3,
+                title: "Real-time Analytics",
+                description:
+                  "Interactive dashboards with live data visualization. Track performance metrics, attendance trends, and academic progress at a glance.",
+                color: "#800020",
+              },
+              {
+                icon: Users,
+                title: "Student Management",
+                description:
+                  "Complete student profiles with academic history, attendance records, guardian information, and performance tracking all in one place.",
+                color: "#2563eb",
+              },
+              {
+                icon: Calendar,
+                title: "Attendance Tracking",
+                description:
+                  "Digital attendance management with automated alerts for chronic absenteeism. Generate reports and identify at-risk students early.",
+                color: "#059669",
+              },
+              {
+                icon: FileText,
+                title: "Report Generation",
+                description:
+                  "One-click PDF and Excel report generation. Create progress reports, class summaries, and custom analytics exports.",
+                color: "#7c3aed",
+              },
+              {
+                icon: Bell,
+                title: "Smart Alerts",
+                description:
+                  "Automated notifications for low attendance, declining grades, and important deadlines. Stay proactive with intelligent alerts.",
+                color: "#ea580c",
+              },
+              {
+                icon: TrendingUp,
+                title: "Performance Insights",
+                description:
+                  "AI-powered insights to identify learning gaps, predict outcomes, and recommend interventions for struggling students.",
+                color: "#0891b2",
+              },
+            ].map((feature, index) => (
+              <div
+                key={index}
+                style={{
+                  padding: "32px",
+                  backgroundColor: "#ffffff",
+                  borderRadius: "20px",
+                  border: "1px solid #e5e7eb",
+                  transition: "all 0.3s ease",
+                  cursor: "pointer",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.1)";
+                  e.currentTarget.style.transform = "translateY(-4px)";
+                  e.currentTarget.style.borderColor = feature.color;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.boxShadow = "none";
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.borderColor = "#e5e7eb";
+                }}
+              >
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "14px",
+                    backgroundColor: `${feature.color}15`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: "20px",
+                  }}
+                >
+                  <feature.icon style={{ width: "28px", height: "28px", color: feature.color }} />
+                </div>
+                <h3
+                  style={{
+                    fontSize: "20px",
+                    fontWeight: 700,
+                    color: "#111827",
+                    marginBottom: "12px",
+                  }}
+                >
+                  {feature.title}
+                </h3>
+                <p style={{ fontSize: "15px", color: "#6b7280", lineHeight: 1.7, margin: 0 }}>
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section
+        style={{
+          padding: "80px 24px",
+          background: "linear-gradient(135deg, #800020 0%, #a91d4a 100%)",
+        }}
+      >
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
           <div
-            className="absolute inset-0 opacity-5"
             style={{
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "48px",
+              textAlign: "center",
+            }}
+          >
+            {[
+              { value: "500+", label: "Schools" },
+              { value: "50,000+", label: "Students Tracked" },
+              { value: "98%", label: "Satisfaction Rate" },
+              { value: "24/7", label: "Support Available" },
+            ].map((stat, index) => (
+              <div key={index}>
+                <p
+                  style={{
+                    fontSize: "48px",
+                    fontWeight: 800,
+                    color: "#ffffff",
+                    margin: "0 0 8px",
+                  }}
+                >
+                  {stat.value}
+                </p>
+                <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.8)", margin: 0 }}>
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section
+        id="testimonials"
+        style={{ padding: "120px 24px", backgroundColor: "#f9fafb" }}
+      >
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+          {/* Section Header */}
+          <div style={{ textAlign: "center", marginBottom: "64px" }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "8px 16px",
+                backgroundColor: "rgba(128,0,32,0.1)",
+                borderRadius: "100px",
+                marginBottom: "16px",
+              }}
+            >
+              <Star style={{ width: "16px", height: "16px", color: "#800020", fill: "#800020" }} />
+              <span style={{ fontSize: "14px", fontWeight: 600, color: "#800020" }}>
+                TESTIMONIALS
+              </span>
+            </div>
+            <h2
+              style={{
+                fontSize: "clamp(32px, 4vw, 48px)",
+                fontWeight: 800,
+                color: "#111827",
+                marginBottom: "16px",
+              }}
+            >
+              Loved by educators everywhere
+            </h2>
+          </div>
+
+          {/* Testimonials Grid */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
+              gap: "32px",
+            }}
+          >
+            {[
+              {
+                quote:
+                  "EduAnalytics has completely transformed how we track student progress. The insights we get are invaluable for early intervention.",
+                name: "Dr. Priya Sharma",
+                role: "Principal, Delhi Public School",
+                avatar: "PS",
+              },
+              {
+                quote:
+                  "The automated reports save our staff hours every week. It's like having an extra administrative team member.",
+                name: "Rajesh Kumar",
+                role: "Academic Coordinator, St. Mary's",
+                avatar: "RK",
+              },
+              {
+                quote:
+                  "Finally, a system that's both powerful and easy to use. Our teachers adopted it instantly without any training.",
+                name: "Anita Desai",
+                role: "IT Director, International School",
+                avatar: "AD",
+              },
+            ].map((testimonial, index) => (
+              <div
+                key={index}
+                style={{
+                  padding: "32px",
+                  backgroundColor: "#ffffff",
+                  borderRadius: "20px",
+                  boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
+                  border: "1px solid #f3f4f6",
+                }}
+              >
+                {/* Stars */}
+                <div style={{ display: "flex", gap: "4px", marginBottom: "20px" }}>
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      style={{ width: "20px", height: "20px", color: "#fbbf24", fill: "#fbbf24" }}
+                    />
+                  ))}
+                </div>
+
+                {/* Quote */}
+                <p
+                  style={{
+                    fontSize: "16px",
+                    color: "#374151",
+                    lineHeight: 1.8,
+                    marginBottom: "24px",
+                  }}
+                >
+                  "{testimonial.quote}"
+                </p>
+
+                {/* Author */}
+                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  <div
+                    style={{
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "50%",
+                      background: "linear-gradient(135deg, #800020 0%, #a91d4a 100%)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#ffffff",
+                      fontWeight: 700,
+                      fontSize: "16px",
+                    }}
+                  >
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "16px", fontWeight: 600, color: "#111827", margin: 0 }}>
+                      {testimonial.name}
+                    </p>
+                    <p style={{ fontSize: "14px", color: "#6b7280", margin: "4px 0 0" }}>
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section style={{ padding: "120px 24px", backgroundColor: "#ffffff" }}>
+        <div
+          style={{
+            maxWidth: "900px",
+            margin: "0 auto",
+            textAlign: "center",
+            padding: "64px",
+            background: "linear-gradient(135deg, #800020 0%, #a91d4a 100%)",
+            borderRadius: "32px",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          {/* Background Pattern */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0)`,
               backgroundSize: "32px 32px",
             }}
           />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              {/* Left Content */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6 }}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <h2
+              style={{
+                fontSize: "clamp(28px, 4vw, 42px)",
+                fontWeight: 800,
+                color: "#ffffff",
+                marginBottom: "16px",
+              }}
+            >
+              Ready to transform your institution?
+            </h2>
+            <p
+              style={{
+                fontSize: "18px",
+                color: "rgba(255,255,255,0.85)",
+                marginBottom: "32px",
+                maxWidth: "500px",
+                marginLeft: "auto",
+                marginRight: "auto",
+              }}
+            >
+              Join hundreds of schools already using EduAnalytics to drive better student outcomes.
+            </p>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: "16px",
+                flexWrap: "wrap",
+              }}
+            >
+              <Link
+                href="/login"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "16px 32px",
+                  backgroundColor: "#ffffff",
+                  color: "#800020",
+                  borderRadius: "12px",
+                  textDecoration: "none",
+                  fontWeight: 700,
+                  fontSize: "16px",
+                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)",
+                }}
               >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white text-sm font-semibold mb-6 border border-white/20">
-                  <Award className="w-4 h-4" />
-                  Why Us
-                </div>
-
-                <h2 className="text-4xl sm:text-5xl font-black text-white mb-4 leading-tight">
-                  Built for the
-                  <span className="block text-pink-200">Future</span>
-                </h2>
-
-                <p className="text-lg text-white/80 mb-8 leading-relaxed">
-                  Next-generation analytics combining AI, real-time processing,
-                  and beautiful design to deliver insights that drive results.
-                </p>
-
-                <div className="space-y-3">
-                  {BENEFITS.map((benefit, i) => (
-                    <motion.div
-                      key={benefit}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: i * 0.08 }}
-                      className="flex items-center gap-3 group"
-                    >
-                      <div className="flex-shrink-0 w-7 h-7 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-white/25 transition-colors">
-                        <CheckCircle2 className="w-4 h-4 text-white" />
-                      </div>
-                      <span className="text-white/90 font-medium group-hover:text-white transition-colors">
-                        {benefit}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Right Metrics Grid */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6 }}
+                Start Free Trial
+                <ChevronRight style={{ width: "20px", height: "20px" }} />
+              </Link>
+              <Link
+                href="/dashboard"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "16px 32px",
+                  backgroundColor: "transparent",
+                  color: "#ffffff",
+                  borderRadius: "12px",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                  fontSize: "16px",
+                  border: "2px solid rgba(255,255,255,0.3)",
+                }}
               >
-                <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/20">
-                  <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                    {METRICS.map((metric, i) => {
-                      const Icon = metric.icon;
-                      return (
-                        <motion.div
-                          key={metric.label}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.4, delay: i * 0.1 }}
-                          className="bg-white/5 rounded-2xl p-5 text-center border border-white/10 hover:border-white/25 hover:bg-white/10 transition-all"
-                        >
-                          <Icon className="w-6 h-6 text-pink-300 mx-auto mb-3" />
-                          <p className="text-4xl font-bold text-white mb-1">
-                            <AnimatedCounter
-                              value={metric.value}
-                              suffix={metric.suffix}
-                            />
-                          </p>
-                          <p className="text-white/60 text-xs font-medium uppercase tracking-wide">
-                            {metric.label}
-                          </p>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </motion.div>
+                View Dashboard
+              </Link>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ==================== CTA SECTION ==================== */}
-        <section className="py-20 lg:py-28 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="relative"
-            >
-              {/* Glow effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#800020]/5 via-[#a91d4a]/5 to-[#800020]/5 rounded-3xl blur-2xl" />
-
-              <div className="relative bg-white rounded-3xl p-8 sm:p-12 lg:p-16 border border-gray-100 shadow-xl text-center">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#800020]/10 text-[#800020] text-sm font-semibold mb-6">
-                  <Target className="w-4 h-4" />
-                  Get Started
-                </div>
-
-                <h2 className="text-4xl sm:text-5xl font-black text-gray-900 mb-4">
-                  Ready to Transform?
-                </h2>
-
-                <p className="text-lg text-gray-500 mb-8 max-w-2xl mx-auto">
-                  Join educators making smarter, data-driven decisions that
-                  improve student outcomes.
-                </p>
-
-                <Link href="/dashboard">
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-[#800020] to-[#a91d4a] text-white rounded-xl font-semibold text-lg shadow-xl hover:shadow-2xl transition-shadow"
-                  >
-                    <Brain className="w-5 h-5" />
-                    Launch Dashboard
-                    <ArrowRight className="w-5 h-5" />
-                  </motion.button>
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ==================== FOOTER ==================== */}
-        <footer
-          className="py-12 lg:py-16"
-          style={{
-            background: "linear-gradient(145deg, #800020 0%, #5c0017 100%)",
-          }}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col items-center gap-6 text-center">
-              {/* Logo */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="flex items-center gap-3"
+      {/* Footer */}
+      <footer
+        style={{
+          padding: "64px 24px 32px",
+          backgroundColor: "#111827",
+        }}
+      >
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "32px",
+              paddingBottom: "32px",
+              borderBottom: "1px solid #374151",
+            }}
+          >
+            {/* Logo */}
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div
+                style={{
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "12px",
+                  background: "linear-gradient(135deg, #800020 0%, #a91d4a 100%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
-                <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center backdrop-blur-sm">
-                  <GraduationCap className="w-7 h-7 text-white" />
-                </div>
-                <span className="font-bold text-2xl text-white">
+                <GraduationCap style={{ width: "26px", height: "26px", color: "#ffffff" }} />
+              </div>
+              <div>
+                <span style={{ fontSize: "20px", fontWeight: 700, color: "#ffffff" }}>
                   EduAnalytics
                 </span>
-              </motion.div>
-
-              {/* Description */}
-              <p className="text-white/70 max-w-md text-sm">
-                Empowering educators with intelligent analytics to transform
-                student success.
-              </p>
-
-              {/* Social Links */}
-              <div className="flex items-center gap-3">
-                {[Globe, BookOpen, Shield].map((Icon, i) => (
-                  <motion.a
-                    key={i}
-                    href="#"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                  >
-                    <Icon className="w-5 h-5 text-white" />
-                  </motion.a>
-                ))}
+                <p style={{ fontSize: "13px", color: "#9ca3af", margin: "2px 0 0" }}>
+                  Student Performance Platform
+                </p>
               </div>
+            </div>
 
-              {/* Divider */}
-              <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mt-4" />
-
-              {/* Copyright */}
-              <p className="text-white/50 text-xs">
-                © 2024 EduAnalytics. All rights reserved.
-              </p>
+            {/* Links */}
+            <div style={{ display: "flex", gap: "32px" }}>
+              <Link
+                href="/login"
+                style={{ color: "#9ca3af", textDecoration: "none", fontSize: "15px" }}
+              >
+                Login
+              </Link>
+              <Link
+                href="/dashboard"
+                style={{ color: "#9ca3af", textDecoration: "none", fontSize: "15px" }}
+              >
+                Dashboard
+              </Link>
+              <a
+                href="#features"
+                style={{ color: "#9ca3af", textDecoration: "none", fontSize: "15px" }}
+              >
+                Features
+              </a>
+              <a
+                href="#testimonials"
+                style={{ color: "#9ca3af", textDecoration: "none", fontSize: "15px" }}
+              >
+                Testimonials
+              </a>
             </div>
           </div>
-        </footer>
-      </main>
-    </>
+
+          {/* Copyright */}
+          <div
+            style={{
+              paddingTop: "32px",
+              textAlign: "center",
+            }}
+          >
+            <p style={{ fontSize: "14px", color: "#6b7280", margin: 0 }}>
+              © 2024 EduAnalytics. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+
+      {/* CSS for responsive design */}
+      <style jsx global>{`
+        @media (max-width: 1024px) {
+          .desktop-nav {
+            display: none !important;
+          }
+          .mobile-menu-btn {
+            display: block !important;
+          }
+        }
+        @media (max-width: 768px) {
+          section > div > div[style*="grid-template-columns: 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+    </div>
   );
 }

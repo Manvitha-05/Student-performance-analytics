@@ -2,6 +2,109 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { AttendanceStatus } from '@prisma/client';
 import { auth } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-utils';
+
+// POST - Take attendance for a class
+export async function POST(request: NextRequest) {
+  const { error, session } = await requireAuth();
+  if (error) return error;
+
+  try {
+    const body = await request.json();
+    const { classId, date, attendanceRecords } = body;
+
+    if (!classId || !date || !attendanceRecords || !Array.isArray(attendanceRecords)) {
+      return NextResponse.json(
+        { error: 'Class ID, date, and attendance records are required' },
+        { status: 400 }
+      );
+    }
+
+    // For staff, verify they have access to this class through their subjects
+    if (session?.user?.role === 'STAFF') {
+      const staffSubjectIds = session.user.subjects?.map((s: { id: string }) => s.id) || [];
+
+      if (staffSubjectIds.length === 0) {
+        return NextResponse.json(
+          { error: 'You do not have any assigned subjects' },
+          { status: 403 }
+        );
+      }
+
+      const subjects = await prisma.subject.findMany({
+        where: { id: { in: staffSubjectIds } },
+        select: { classId: true },
+      });
+      const staffClassIds = [...new Set(subjects.map((s) => s.classId))];
+
+      if (!staffClassIds.includes(classId)) {
+        return NextResponse.json(
+          { error: "You don't have access to take attendance for this class" },
+          { status: 403 }
+        );
+      }
+    }
+
+    // Parse the date (expecting format: YYYY-MM-DD)
+    const attendanceDate = new Date(date);
+    attendanceDate.setHours(0, 0, 0, 0);
+
+    // Validate that all students belong to the specified class
+    const studentIds = attendanceRecords.map((r: { studentId: string }) => r.studentId);
+    const students = await prisma.student.findMany({
+      where: {
+        id: { in: studentIds },
+        classId: classId,
+      },
+      select: { id: true },
+    });
+
+    const validStudentIds = students.map((s) => s.id);
+    const invalidStudents = studentIds.filter((id: string) => !validStudentIds.includes(id));
+
+    if (invalidStudents.length > 0) {
+      return NextResponse.json(
+        { error: 'Some students do not belong to the specified class' },
+        { status: 400 }
+      );
+    }
+
+    // Upsert attendance records (create or update)
+    const results = await Promise.all(
+      attendanceRecords.map(async (record: { studentId: string; status: AttendanceStatus; remarks?: string }) => {
+        return prisma.attendance.upsert({
+          where: {
+            studentId_date: {
+              studentId: record.studentId,
+              date: attendanceDate,
+            },
+          },
+          update: {
+            status: record.status,
+            remarks: record.remarks || null,
+          },
+          create: {
+            studentId: record.studentId,
+            date: attendanceDate,
+            status: record.status,
+            remarks: record.remarks || null,
+          },
+        });
+      })
+    );
+
+    return NextResponse.json({
+      message: 'Attendance recorded successfully',
+      count: results.length,
+    });
+  } catch (error) {
+    console.error('Error recording attendance:', error);
+    return NextResponse.json(
+      { error: 'Failed to record attendance' },
+      { status: 500 }
+    );
+  }
+}
 
 export async function GET(request: NextRequest) {
   try {

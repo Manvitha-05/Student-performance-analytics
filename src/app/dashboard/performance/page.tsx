@@ -22,6 +22,7 @@ import { Header } from "@/components/dashboard/Header";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
 import { GradeDistribution } from "@/components/charts/GradeDistribution";
 import { SubjectComparison } from "@/components/charts/SubjectComparison";
+import { generatePerformanceReportExcel } from "@/lib/reports";
 
 interface PerformanceData {
   performanceTrends: Array<{
@@ -587,6 +588,19 @@ export default function PerformancePage() {
           </div>
 
           <button
+            onClick={() => {
+              if (data) {
+                const selectedClassName = classes.find(c => c.id === selectedClass);
+                const classLabel = selectedClassName ? `${selectedClassName.name} ${selectedClassName.section}` : undefined;
+                generatePerformanceReportExcel(
+                  data.topStudents,
+                  data.gradeDistribution,
+                  data.performanceTrends,
+                  classLabel
+                );
+              }
+            }}
+            disabled={!data}
             style={{
               display: "flex",
               alignItems: "center",
@@ -594,16 +608,18 @@ export default function PerformancePage() {
               padding: "10px 20px",
               fontSize: "14px",
               fontWeight: 500,
-              color: "#374151",
+              color: data ? "#374151" : "#9ca3af",
               backgroundColor: "#ffffff",
               border: "1px solid #e5e7eb",
               borderRadius: "10px",
-              cursor: "pointer",
+              cursor: data ? "pointer" : "not-allowed",
               transition: "all 0.2s",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#f9fafb";
-              e.currentTarget.style.borderColor = "#d1d5db";
+              if (data) {
+                e.currentTarget.style.backgroundColor = "#f9fafb";
+                e.currentTarget.style.borderColor = "#d1d5db";
+              }
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = "#ffffff";

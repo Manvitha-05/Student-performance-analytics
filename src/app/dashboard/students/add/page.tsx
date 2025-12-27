@@ -82,37 +82,38 @@ export default function AddStudentPage() {
   };
 
   return (
-    <div className="p-6">
+    <div style={{ minHeight: "100vh", backgroundColor: "#f9fafb" }}>
       <Header title="Add New Student" subtitle="Create a new student record" />
 
-      <div style={{ marginBottom: "1.5rem" }}>
-        <Link
-          href="/dashboard/students"
+      <div style={{ padding: "24px 32px", maxWidth: "900px", margin: "0 auto" }}>
+        <div style={{ marginBottom: "1.5rem" }}>
+          <Link
+            href="/dashboard/students"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              color: "#6b7280",
+              textDecoration: "none",
+              fontSize: "0.875rem",
+            }}
+          >
+            <ArrowLeft style={{ width: "1rem", height: "1rem" }} />
+            Back to Students
+          </Link>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            color: "#6b7280",
-            textDecoration: "none",
-            fontSize: "0.875rem",
+            backgroundColor: "#ffffff",
+            borderRadius: "1rem",
+            padding: "2rem",
+            boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+            border: "1px solid #f3f4f6",
           }}
         >
-          <ArrowLeft style={{ width: "1rem", height: "1rem" }} />
-          Back to Students
-        </Link>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        style={{
-          backgroundColor: "#ffffff",
-          borderRadius: "1rem",
-          padding: "2rem",
-          boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-          maxWidth: "800px",
-        }}
-      >
         {error && (
           <div
             style={{
@@ -606,7 +607,8 @@ export default function AddStudentPage() {
             </button>
           </div>
         </form>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }
