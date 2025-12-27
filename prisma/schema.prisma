@@ -1,0 +1,275 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== AUTHENTICATION ====================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  password     String
+  name         String
+  role         Role     @default(STAFF)
+  isActive     Boolean  @default(true)
+  staffProfile Staff?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([email])
+  @@index([role])
+}
+
+model Staff {
+  id         String         @id @default(uuid())
+  employeeId String         @unique
+  firstName  String
+  lastName   String
+  email      String         @unique
+  phone      String?
+  department String?
+  userId     String         @unique
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjects   StaffSubject[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([email])
+}
+
+model StaffSubject {
+  id        String   @id @default(uuid())
+  staffId   String
+  staff     Staff    @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  subjectId String
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([staffId, subjectId])
+  @@index([staffId])
+  @@index([subjectId])
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+model Student {
+  id             String                 @id @default(uuid())
+  rollNumber     String                 @unique
+  firstName      String
+  lastName       String
+  email          String                 @unique
+  phone          String?
+  dateOfBirth    DateTime?
+  gender         Gender?
+  address        String?
+  guardianName   String?
+  guardianPhone  String?
+  enrollmentDate DateTime               @default(now())
+  classId        String
+  class          Class                  @relation(fields: [classId], references: [id])
+  marks          Mark[]
+  attendance     Attendance[]
+  assignments    AssignmentSubmission[]
+  alerts         Alert[]
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  @@index([classId])
+  @@index([rollNumber])
+}
+
+model Class {
+  id        String    @id @default(uuid())
+  name      String
+  section   String
+  year      Int
+  teacherId String?
+  teacher   Teacher?  @relation(fields: [teacherId], references: [id])
+  students  Student[]
+  subjects  Subject[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([name, section, year])
+  @@index([teacherId])
+}
+
+model Teacher {
+  id         String    @id @default(uuid())
+  employeeId String    @unique
+  firstName  String
+  lastName   String
+  email      String    @unique
+  phone      String?
+  department String?
+  classes    Class[]
+  subjects   Subject[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Subject {
+  id            String         @id @default(uuid())
+  name          String
+  code          String         @unique
+  description   String?
+  credits       Int            @default(1)
+  classId       String
+  class         Class          @relation(fields: [classId], references: [id])
+  teacherId     String?
+  teacher       Teacher?       @relation(fields: [teacherId], references: [id])
+  marks         Mark[]
+  exams         Exam[]
+  assignments   Assignment[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  staffSubjects StaffSubject[]
+
+  @@index([classId])
+  @@index([teacherId])
+}
+
+model Exam {
+  id           String   @id @default(uuid())
+  name         String
+  type         ExamType
+  date         DateTime
+  maxMarks     Int
+  passingMarks Int
+  subjectId    String
+  subject      Subject  @relation(fields: [subjectId], references: [id])
+  marks        Mark[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([subjectId])
+  @@index([date])
+}
+
+model Mark {
+  id            String   @id @default(uuid())
+  marksObtained Float
+  remarks       String?
+  studentId     String
+  student       Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId     String
+  subject       Subject  @relation(fields: [subjectId], references: [id])
+  examId        String
+  exam          Exam     @relation(fields: [examId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([studentId, examId])
+  @@index([studentId])
+  @@index([subjectId])
+  @@index([examId])
+}
+
+model Attendance {
+  id        String           @id @default(uuid())
+  date      DateTime
+  status    AttendanceStatus
+  remarks   String?
+  studentId String
+  student   Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@unique([studentId, date])
+  @@index([studentId])
+  @@index([date])
+  @@index([status])
+}
+
+model Assignment {
+  id          String                 @id @default(uuid())
+  title       String
+  description String?
+  dueDate     DateTime
+  maxMarks    Int
+  subjectId   String
+  subject     Subject                @relation(fields: [subjectId], references: [id])
+  submissions AssignmentSubmission[]
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([subjectId])
+  @@index([dueDate])
+}
+
+model AssignmentSubmission {
+  id            String           @id @default(uuid())
+  submittedAt   DateTime?
+  marksObtained Float?
+  status        SubmissionStatus @default(PENDING)
+  remarks       String?
+  studentId     String
+  student       Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  assignmentId  String
+  assignment    Assignment       @relation(fields: [assignmentId], references: [id])
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([studentId, assignmentId])
+  @@index([studentId])
+  @@index([assignmentId])
+}
+
+model Alert {
+  id        String    @id @default(uuid())
+  type      AlertType
+  title     String
+  message   String
+  isRead    Boolean   @default(false)
+  studentId String
+  student   Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([studentId])
+  @@index([type])
+  @@index([isRead])
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum ExamType {
+  UNIT_TEST
+  MID_TERM
+  FINAL
+  QUIZ
+  PRACTICAL
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum SubmissionStatus {
+  PENDING
+  SUBMITTED
+  LATE
+  GRADED
+}
+
+enum AlertType {
+  LOW_ATTENDANCE
+  POOR_PERFORMANCE
+  MISSING_ASSIGNMENT
+  IMPROVEMENT
+  GENERAL
+}
